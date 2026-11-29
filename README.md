@@ -1,6 +1,6 @@
 # Crucible: a self-validating feature-task foundry for Harbor
 
-**Innodata AI Hackathon · Track 1: Coding Task Factory · Team: Jahnavi Suraj Kulkarni (solo)**
+**Innodata AI Hackathon · Track 1: Coding Task Factory · Team Interstellar (solo: Jahnavi Suraj Kulkarni)**
 
 Crucible turns one pinned commit of a real repository into **realistic feature-development tasks** in the **Harbor 0.25** format. Each task ships with **measured**, not declared, `fail_to_pass`/`pass_to_pass` lists. Every task also has to survive three checks before it is packaged: mutation testing, an anti-reward-hacking red team, and the Harbor validation matrix.
 
