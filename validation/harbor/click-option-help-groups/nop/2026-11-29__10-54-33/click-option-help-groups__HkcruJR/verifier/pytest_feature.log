@@ -1,0 +1,761 @@
+$ /usr/local/bin/python -m pytest -p crucible_outcomes -p no:cacheprovider -q -rN --color=no tests/test_crucible_option_help_groups.py
+FFFFFFFFFFFFFFF                                                          [100%]
+=================================== FAILURES ===================================
+__________________ test_grouped_options_get_their_own_section __________________
+
+runner = <click.testing.CliRunner object at 0x7f29d1489f10>
+
+    def test_grouped_options_get_their_own_section(runner):
+>       out = runner.invoke(_server_cmd(), ["--help"]).output
+                            ^^^^^^^^^^^^^
+
+tests/test_crucible_option_help_groups.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_crucible_option_help_groups.py:22: in _server_cmd
+    @click.option("--port", type=int, help_group="Network", help="Server port.")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f29d1489eb0>
+param_decls = ('--port',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = <class 'int'>, help = 'Server port.'
+hidden = False, show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_group': 'Network'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+src/click/core.py:3004: TypeError
+________________ test_ungrouped_options_stay_in_options_section ________________
+
+runner = <click.testing.CliRunner object at 0x7f29d1489a00>
+
+    def test_ungrouped_options_stay_in_options_section(runner):
+>       sections = dict(_sections(runner.invoke(_server_cmd(), ["--help"]).output))
+                                                ^^^^^^^^^^^^^
+
+tests/test_crucible_option_help_groups.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_crucible_option_help_groups.py:22: in _server_cmd
+    @click.option("--port", type=int, help_group="Network", help="Server port.")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f29d14b70e0>
+param_decls = ('--port',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = <class 'int'>, help = 'Server port.'
+hidden = False, show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_group': 'Network'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+src/click/core.py:3004: TypeError
+_________________ test_order_within_group_follows_declaration __________________
+
+runner = <click.testing.CliRunner object at 0x7f29d14b6180>
+
+    def test_order_within_group_follows_declaration(runner):
+>       sections = dict(_sections(runner.invoke(_server_cmd(), ["--help"]).output))
+                                                ^^^^^^^^^^^^^
+
+tests/test_crucible_option_help_groups.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_crucible_option_help_groups.py:22: in _server_cmd
+    @click.option("--port", type=int, help_group="Network", help="Server port.")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f29d14b5730>
+param_decls = ('--port',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = <class 'int'>, help = 'Server port.'
+hidden = False, show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_group': 'Network'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+src/click/core.py:3004: TypeError
+_____________________ test_group_order_is_first_appearance _____________________
+
+runner = <click.testing.CliRunner object at 0x7f29d14b7050>
+
+    def test_group_order_is_first_appearance(runner):
+        @click.command()
+        @click.option("--b1", help_group="Beta")
+        @click.option("--a1", help_group="Alpha")
+>       @click.option("--b2", help_group="Beta")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_crucible_option_help_groups.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f29d14b7290>
+param_decls = ('--b2',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_group': 'Beta'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+src/click/core.py:3004: TypeError
+_________________________ test_section_layout_is_exact _________________________
+
+runner = <click.testing.CliRunner object at 0x7f29d14b5340>
+
+    def test_section_layout_is_exact(runner):
+>       out = runner.invoke(_server_cmd(), ["--help"]).output
+                            ^^^^^^^^^^^^^
+
+tests/test_crucible_option_help_groups.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_crucible_option_help_groups.py:22: in _server_cmd
+    @click.option("--port", type=int, help_group="Network", help="Server port.")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f29d14b6d20>
+param_decls = ('--port',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = <class 'int'>, help = 'Server port.'
+hidden = False, show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_group': 'Network'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+src/click/core.py:3004: TypeError
+__________________ test_options_section_omitted_only_if_empty __________________
+
+runner = <click.testing.CliRunner object at 0x7f29d148bc80>
+
+    def test_options_section_omitted_only_if_empty(runner):
+        @click.command(add_help_option=False)
+>       @click.option("--host", help_group="Network")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_crucible_option_help_groups.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f29d148aff0>
+param_decls = ('--host',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_group': 'Network'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+src/click/core.py:3004: TypeError
+___________________ test_hidden_option_does_not_create_group ___________________
+
+runner = <click.testing.CliRunner object at 0x7f29d14b8050>
+
+    def test_hidden_option_does_not_create_group(runner):
+        @click.command()
+>       @click.option("--debug-dump", hidden=True, help_group="Debugging")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_crucible_option_help_groups.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f29d14b9640>
+param_decls = ('--debug-dump',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = True
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_group': 'Debugging'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+src/click/core.py:3004: TypeError
+_____________________ test_group_with_some_hidden_members ______________________
+
+runner = <click.testing.CliRunner object at 0x7f29d14bb620>
+
+    def test_group_with_some_hidden_members(runner):
+        @click.command()
+        @click.option("--a", help_group="Extra")
+>       @click.option("--b", hidden=True, help_group="Extra")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_crucible_option_help_groups.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f29d14b8f80>
+param_decls = ('--b',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = True
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_group': 'Extra'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+src/click/core.py:3004: TypeError
+__________________ test_groups_appear_before_commands_section __________________
+
+runner = <click.testing.CliRunner object at 0x7f29d14b6c30>
+
+    def test_groups_appear_before_commands_section(runner):
+        @click.group()
+>       @click.option("--profile", help_group="Configuration", help="Profile name.")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_crucible_option_help_groups.py:114: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f29d14b6f00>
+param_decls = ('--profile',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'Profile name.', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_group': 'Configuration'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+src/click/core.py:3004: TypeError
+___________________________ test_parsing_unaffected ____________________________
+
+runner = <click.testing.CliRunner object at 0x7f29d14b90a0>
+
+    def test_parsing_unaffected(runner):
+>       result = runner.invoke(_server_cmd(), ["--host", "h", "--port", "1", "-v"])
+                               ^^^^^^^^^^^^^
+
+tests/test_crucible_option_help_groups.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_crucible_option_help_groups.py:22: in _server_cmd
+    @click.option("--port", type=int, help_group="Network", help="Server port.")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f29d14b9970>
+param_decls = ('--port',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = <class 'int'>, help = 'Server port.'
+hidden = False, show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_group': 'Network'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+src/click/core.py:3004: TypeError
+__________________________ test_help_group_attribute ___________________________
+
+    def test_help_group_attribute():
+>       assert click.Option(["--x"]).help_group is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Option' object has no attribute 'help_group'
+
+tests/test_crucible_option_help_groups.py:133: AttributeError
+_______________________ test_empty_group_name_rejected[] _______________________
+
+value = ''
+
+    @pytest.mark.parametrize("value", ["", "   "])
+    def test_empty_group_name_rejected(value):
+        with pytest.raises(ValueError):
+>           click.Option(["--x"], help_group=value)
+
+tests/test_crucible_option_help_groups.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f29d14bb5f0>
+param_decls = ['--x'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_group': ''}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+src/click/core.py:3004: TypeError
+_____________________ test_empty_group_name_rejected[   ] ______________________
+
+value = '   '
+
+    @pytest.mark.parametrize("value", ["", "   "])
+    def test_empty_group_name_rejected(value):
+        with pytest.raises(ValueError):
+>           click.Option(["--x"], help_group=value)
+
+tests/test_crucible_option_help_groups.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f29d15039b0>
+param_decls = ['--x'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_group': '   '}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+src/click/core.py:3004: TypeError
+________________________ test_non_string_group_rejected ________________________
+
+    def test_non_string_group_rejected():
+>       with pytest.raises(TypeError, match="must be a string"):
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'must be a string'
+E         Actual message: "Parameter.__init__() got an unexpected keyword argument 'help_group'"
+
+tests/test_crucible_option_help_groups.py:145: AssertionError
+__________________ test_group_with_envvar_and_default_extras ___________________
+
+runner = <click.testing.CliRunner object at 0x7f29d14b9c10>
+
+    def test_group_with_envvar_and_default_extras(runner):
+        @click.command()
+>       @click.option(
+            "--port",
+            default=8080,
+            show_default=True,
+            envvar="PORT",
+            show_envvar=True,
+            help="Port.",
+            help_group="Network",
+        )
+
+tests/test_crucible_option_help_groups.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f29d14ba090>
+param_decls = ('--port',), show_default = True, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'Port.', hidden = False
+show_choices = True, show_envvar = True, deprecated = False
+attrs = {'default': 8080, 'envvar': 'PORT', 'help_group': 'Network'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+src/click/core.py:3004: TypeError
+15 failed in 0.39s

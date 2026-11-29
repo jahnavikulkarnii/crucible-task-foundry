@@ -1,0 +1,30 @@
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:21 0:00:00
+adhoc • crucible-saboteur
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 21s
+Results written to 
+/home/claude/crucible/validation/harbor/click-option-help-groups/regress/2026-11
+-29__10-55-37/result.json
+Inspect results by running `harbor view 
+/home/claude/crucible/validation/harbor/click-option-help-groups/regress`
+Share results by running `harbor upload 
+/home/claude/crucible/validation/harbor/click-option-help-groups/regress/2026-11
+-29__10-55-37`
+
+
+saboteur$ echo ZGlmZiAtLWdpdCBhL3NyYy9jbGljay9jb3JlLnB5IGIvc3JjL2NsaWNrL2NvcmUucHkKaW5kZXggZTRiNmI1Ny4uNzVjZWFhNyAxMDA2NDQKLS0tIGE -> 0
+saboteur$ git apply /tmp/ref.patch -> 0
+saboteur$ echo CmltcG9ydCBhc3QsIHN5cwpwYXRoLCBmdW5jID0gc3lzLmFyZ3ZbMV0sIHN5cy5hcmd2WzJdCnNyYyA9IG9wZW4ocGF0aCkucmVhZCgpCnRyZWUgPSB -> 0
+saboteur$ python /tmp/brk.py src/click/termui.py unstyle -> 0

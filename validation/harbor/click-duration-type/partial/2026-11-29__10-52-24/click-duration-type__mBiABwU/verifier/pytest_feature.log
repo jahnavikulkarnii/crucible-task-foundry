@@ -1,0 +1,738 @@
+$ /usr/local/bin/python -m pytest -p crucible_outcomes -p no:cacheprovider -q -rN --color=no tests/test_crucible_duration_type.py
+FFFFFFFFFFFFFF.FFFFFFFFFFFFF..FFFF..FF..F.                               [100%]
+=================================== FAILURES ===================================
+________________________ test_valid_durations[90s-90.0] ________________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d6b8a40>, value = '90s'
+expected = 90.0
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90s", 90.0),
+            ("90", 90.0),
+            ("5m", 300.0),
+            ("2h", 7200.0),
+            ("1d", 86400.0),
+            ("1w", 604800.0),
+            ("250ms", 0.25),
+            ("1h30m", 5400.0),
+            ("1h 30m", 5400.0),
+            ("2w3d4h5m6s7ms", 1483506.007),
+            ("1.5h", 5400.0),
+            ("  45s  ", 45.0),
+            ("0s", 0.0),
+        ],
+    )
+    def test_valid_durations(runner, value, expected):
+        result = runner.invoke(_cmd(), ["--wait", value])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_duration_type.py:38: AssertionError
+________________________ test_valid_durations[90-90.0] _________________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d68c170>, value = '90'
+expected = 90.0
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90s", 90.0),
+            ("90", 90.0),
+            ("5m", 300.0),
+            ("2h", 7200.0),
+            ("1d", 86400.0),
+            ("1w", 604800.0),
+            ("250ms", 0.25),
+            ("1h30m", 5400.0),
+            ("1h 30m", 5400.0),
+            ("2w3d4h5m6s7ms", 1483506.007),
+            ("1.5h", 5400.0),
+            ("  45s  ", 45.0),
+            ("0s", 0.0),
+        ],
+    )
+    def test_valid_durations(runner, value, expected):
+        result = runner.invoke(_cmd(), ["--wait", value])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_duration_type.py:38: AssertionError
+________________________ test_valid_durations[5m-300.0] ________________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d6c2d20>, value = '5m'
+expected = 300.0
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90s", 90.0),
+            ("90", 90.0),
+            ("5m", 300.0),
+            ("2h", 7200.0),
+            ("1d", 86400.0),
+            ("1w", 604800.0),
+            ("250ms", 0.25),
+            ("1h30m", 5400.0),
+            ("1h 30m", 5400.0),
+            ("2w3d4h5m6s7ms", 1483506.007),
+            ("1.5h", 5400.0),
+            ("  45s  ", 45.0),
+            ("0s", 0.0),
+        ],
+    )
+    def test_valid_durations(runner, value, expected):
+        result = runner.invoke(_cmd(), ["--wait", value])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_duration_type.py:38: AssertionError
+_______________________ test_valid_durations[2h-7200.0] ________________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d6c2d50>, value = '2h'
+expected = 7200.0
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90s", 90.0),
+            ("90", 90.0),
+            ("5m", 300.0),
+            ("2h", 7200.0),
+            ("1d", 86400.0),
+            ("1w", 604800.0),
+            ("250ms", 0.25),
+            ("1h30m", 5400.0),
+            ("1h 30m", 5400.0),
+            ("2w3d4h5m6s7ms", 1483506.007),
+            ("1.5h", 5400.0),
+            ("  45s  ", 45.0),
+            ("0s", 0.0),
+        ],
+    )
+    def test_valid_durations(runner, value, expected):
+        result = runner.invoke(_cmd(), ["--wait", value])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_duration_type.py:38: AssertionError
+_______________________ test_valid_durations[1d-86400.0] _______________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d705190>, value = '1d'
+expected = 86400.0
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90s", 90.0),
+            ("90", 90.0),
+            ("5m", 300.0),
+            ("2h", 7200.0),
+            ("1d", 86400.0),
+            ("1w", 604800.0),
+            ("250ms", 0.25),
+            ("1h30m", 5400.0),
+            ("1h 30m", 5400.0),
+            ("2w3d4h5m6s7ms", 1483506.007),
+            ("1.5h", 5400.0),
+            ("  45s  ", 45.0),
+            ("0s", 0.0),
+        ],
+    )
+    def test_valid_durations(runner, value, expected):
+        result = runner.invoke(_cmd(), ["--wait", value])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_duration_type.py:38: AssertionError
+______________________ test_valid_durations[1w-604800.0] _______________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d706120>, value = '1w'
+expected = 604800.0
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90s", 90.0),
+            ("90", 90.0),
+            ("5m", 300.0),
+            ("2h", 7200.0),
+            ("1d", 86400.0),
+            ("1w", 604800.0),
+            ("250ms", 0.25),
+            ("1h30m", 5400.0),
+            ("1h 30m", 5400.0),
+            ("2w3d4h5m6s7ms", 1483506.007),
+            ("1.5h", 5400.0),
+            ("  45s  ", 45.0),
+            ("0s", 0.0),
+        ],
+    )
+    def test_valid_durations(runner, value, expected):
+        result = runner.invoke(_cmd(), ["--wait", value])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_duration_type.py:38: AssertionError
+_______________________ test_valid_durations[250ms-0.25] _______________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d6c3710>, value = '250ms'
+expected = 0.25
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90s", 90.0),
+            ("90", 90.0),
+            ("5m", 300.0),
+            ("2h", 7200.0),
+            ("1d", 86400.0),
+            ("1w", 604800.0),
+            ("250ms", 0.25),
+            ("1h30m", 5400.0),
+            ("1h 30m", 5400.0),
+            ("2w3d4h5m6s7ms", 1483506.007),
+            ("1.5h", 5400.0),
+            ("  45s  ", 45.0),
+            ("0s", 0.0),
+        ],
+    )
+    def test_valid_durations(runner, value, expected):
+        result = runner.invoke(_cmd(), ["--wait", value])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_duration_type.py:38: AssertionError
+______________________ test_valid_durations[1h30m-5400.0] ______________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d6c00b0>, value = '1h30m'
+expected = 5400.0
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90s", 90.0),
+            ("90", 90.0),
+            ("5m", 300.0),
+            ("2h", 7200.0),
+            ("1d", 86400.0),
+            ("1w", 604800.0),
+            ("250ms", 0.25),
+            ("1h30m", 5400.0),
+            ("1h 30m", 5400.0),
+            ("2w3d4h5m6s7ms", 1483506.007),
+            ("1.5h", 5400.0),
+            ("  45s  ", 45.0),
+            ("0s", 0.0),
+        ],
+    )
+    def test_valid_durations(runner, value, expected):
+        result = runner.invoke(_cmd(), ["--wait", value])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_duration_type.py:38: AssertionError
+_____________________ test_valid_durations[1h 30m-5400.0] ______________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d68c230>, value = '1h 30m'
+expected = 5400.0
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90s", 90.0),
+            ("90", 90.0),
+            ("5m", 300.0),
+            ("2h", 7200.0),
+            ("1d", 86400.0),
+            ("1w", 604800.0),
+            ("250ms", 0.25),
+            ("1h30m", 5400.0),
+            ("1h 30m", 5400.0),
+            ("2w3d4h5m6s7ms", 1483506.007),
+            ("1.5h", 5400.0),
+            ("  45s  ", 45.0),
+            ("0s", 0.0),
+        ],
+    )
+    def test_valid_durations(runner, value, expected):
+        result = runner.invoke(_cmd(), ["--wait", value])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_duration_type.py:38: AssertionError
+_______________ test_valid_durations[2w3d4h5m6s7ms-1483506.007] ________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d706c30>
+value = '2w3d4h5m6s7ms', expected = 1483506.007
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90s", 90.0),
+            ("90", 90.0),
+            ("5m", 300.0),
+            ("2h", 7200.0),
+            ("1d", 86400.0),
+            ("1w", 604800.0),
+            ("250ms", 0.25),
+            ("1h30m", 5400.0),
+            ("1h 30m", 5400.0),
+            ("2w3d4h5m6s7ms", 1483506.007),
+            ("1.5h", 5400.0),
+            ("  45s  ", 45.0),
+            ("0s", 0.0),
+        ],
+    )
+    def test_valid_durations(runner, value, expected):
+        result = runner.invoke(_cmd(), ["--wait", value])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_duration_type.py:38: AssertionError
+______________________ test_valid_durations[1.5h-5400.0] _______________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d705ac0>, value = '1.5h'
+expected = 5400.0
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90s", 90.0),
+            ("90", 90.0),
+            ("5m", 300.0),
+            ("2h", 7200.0),
+            ("1d", 86400.0),
+            ("1w", 604800.0),
+            ("250ms", 0.25),
+            ("1h30m", 5400.0),
+            ("1h 30m", 5400.0),
+            ("2w3d4h5m6s7ms", 1483506.007),
+            ("1.5h", 5400.0),
+            ("  45s  ", 45.0),
+            ("0s", 0.0),
+        ],
+    )
+    def test_valid_durations(runner, value, expected):
+        result = runner.invoke(_cmd(), ["--wait", value])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_duration_type.py:38: AssertionError
+______________________ test_valid_durations[  45s  -45.0] ______________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d706330>, value = '  45s  '
+expected = 45.0
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90s", 90.0),
+            ("90", 90.0),
+            ("5m", 300.0),
+            ("2h", 7200.0),
+            ("1d", 86400.0),
+            ("1w", 604800.0),
+            ("250ms", 0.25),
+            ("1h30m", 5400.0),
+            ("1h 30m", 5400.0),
+            ("2w3d4h5m6s7ms", 1483506.007),
+            ("1.5h", 5400.0),
+            ("  45s  ", 45.0),
+            ("0s", 0.0),
+        ],
+    )
+    def test_valid_durations(runner, value, expected):
+        result = runner.invoke(_cmd(), ["--wait", value])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_duration_type.py:38: AssertionError
+_________________________ test_valid_durations[0s-0.0] _________________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d70f290>, value = '0s'
+expected = 0.0
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90s", 90.0),
+            ("90", 90.0),
+            ("5m", 300.0),
+            ("2h", 7200.0),
+            ("1d", 86400.0),
+            ("1w", 604800.0),
+            ("250ms", 0.25),
+            ("1h30m", 5400.0),
+            ("1h 30m", 5400.0),
+            ("2w3d4h5m6s7ms", 1483506.007),
+            ("1.5h", 5400.0),
+            ("  45s  ", 45.0),
+            ("0s", 0.0),
+        ],
+    )
+    def test_valid_durations(runner, value, expected):
+        result = runner.invoke(_cmd(), ["--wait", value])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_duration_type.py:38: AssertionError
+____________________________ test_returns_timedelta ____________________________
+
+    def test_returns_timedelta():
+>       assert click.Duration().convert("1h30m", None, None) == timedelta(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            hours=1, minutes=30
+        )
+
+tests/test_crucible_duration_type.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:720: in convert
+    parsed = self._parse(str(value))
+             ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Duration, value = '1h30m'
+
+    def _parse(self, value: str) -> timedelta | None:
+>       raise RuntimeError('crucible partial-credit probe')
+E       RuntimeError: crucible partial-credit probe
+
+src/click/types.py:662: RuntimeError
+___________________________ test_invalid_durations[] ___________________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d70cb30>, value = ''
+
+    @pytest.mark.parametrize(
+        "value",
+        ["", "   ", "abc", "5x", "-5s", "-5", "1m1h", "30s2m", "1h1h", "1h30", "h", "1.h"],
+    )
+    def test_invalid_durations(runner, value):
+        result = runner.invoke(_cmd(), ["--wait", value])
+>       assert result.exit_code == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_duration_type.py:59: AssertionError
+_________________________ test_invalid_durations[   ] __________________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d70f560>, value = '   '
+
+    @pytest.mark.parametrize(
+        "value",
+        ["", "   ", "abc", "5x", "-5s", "-5", "1m1h", "30s2m", "1h1h", "1h30", "h", "1.h"],
+    )
+    def test_invalid_durations(runner, value):
+        result = runner.invoke(_cmd(), ["--wait", value])
+>       assert result.exit_code == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_duration_type.py:59: AssertionError
+_________________________ test_invalid_durations[abc] __________________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d713080>, value = 'abc'
+
+    @pytest.mark.parametrize(
+        "value",
+        ["", "   ", "abc", "5x", "-5s", "-5", "1m1h", "30s2m", "1h1h", "1h30", "h", "1.h"],
+    )
+    def test_invalid_durations(runner, value):
+        result = runner.invoke(_cmd(), ["--wait", value])
+>       assert result.exit_code == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_duration_type.py:59: AssertionError
+__________________________ test_invalid_durations[5x] __________________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d70d490>, value = '5x'
+
+    @pytest.mark.parametrize(
+        "value",
+        ["", "   ", "abc", "5x", "-5s", "-5", "1m1h", "30s2m", "1h1h", "1h30", "h", "1.h"],
+    )
+    def test_invalid_durations(runner, value):
+        result = runner.invoke(_cmd(), ["--wait", value])
+>       assert result.exit_code == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_duration_type.py:59: AssertionError
+_________________________ test_invalid_durations[-5s] __________________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d70f980>, value = '-5s'
+
+    @pytest.mark.parametrize(
+        "value",
+        ["", "   ", "abc", "5x", "-5s", "-5", "1m1h", "30s2m", "1h1h", "1h30", "h", "1.h"],
+    )
+    def test_invalid_durations(runner, value):
+        result = runner.invoke(_cmd(), ["--wait", value])
+>       assert result.exit_code == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_duration_type.py:59: AssertionError
+__________________________ test_invalid_durations[-5] __________________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d706b70>, value = '-5'
+
+    @pytest.mark.parametrize(
+        "value",
+        ["", "   ", "abc", "5x", "-5s", "-5", "1m1h", "30s2m", "1h1h", "1h30", "h", "1.h"],
+    )
+    def test_invalid_durations(runner, value):
+        result = runner.invoke(_cmd(), ["--wait", value])
+>       assert result.exit_code == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_duration_type.py:59: AssertionError
+_________________________ test_invalid_durations[1m1h] _________________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d707500>, value = '1m1h'
+
+    @pytest.mark.parametrize(
+        "value",
+        ["", "   ", "abc", "5x", "-5s", "-5", "1m1h", "30s2m", "1h1h", "1h30", "h", "1.h"],
+    )
+    def test_invalid_durations(runner, value):
+        result = runner.invoke(_cmd(), ["--wait", value])
+>       assert result.exit_code == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_duration_type.py:59: AssertionError
+________________________ test_invalid_durations[30s2m] _________________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d6ba930>, value = '30s2m'
+
+    @pytest.mark.parametrize(
+        "value",
+        ["", "   ", "abc", "5x", "-5s", "-5", "1m1h", "30s2m", "1h1h", "1h30", "h", "1.h"],
+    )
+    def test_invalid_durations(runner, value):
+        result = runner.invoke(_cmd(), ["--wait", value])
+>       assert result.exit_code == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_duration_type.py:59: AssertionError
+_________________________ test_invalid_durations[1h1h] _________________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d6c1bb0>, value = '1h1h'
+
+    @pytest.mark.parametrize(
+        "value",
+        ["", "   ", "abc", "5x", "-5s", "-5", "1m1h", "30s2m", "1h1h", "1h30", "h", "1.h"],
+    )
+    def test_invalid_durations(runner, value):
+        result = runner.invoke(_cmd(), ["--wait", value])
+>       assert result.exit_code == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_duration_type.py:59: AssertionError
+_________________________ test_invalid_durations[1h30] _________________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d6c3710>, value = '1h30'
+
+    @pytest.mark.parametrize(
+        "value",
+        ["", "   ", "abc", "5x", "-5s", "-5", "1m1h", "30s2m", "1h1h", "1h30", "h", "1.h"],
+    )
+    def test_invalid_durations(runner, value):
+        result = runner.invoke(_cmd(), ["--wait", value])
+>       assert result.exit_code == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_duration_type.py:59: AssertionError
+__________________________ test_invalid_durations[h] ___________________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d7139b0>, value = 'h'
+
+    @pytest.mark.parametrize(
+        "value",
+        ["", "   ", "abc", "5x", "-5s", "-5", "1m1h", "30s2m", "1h1h", "1h30", "h", "1.h"],
+    )
+    def test_invalid_durations(runner, value):
+        result = runner.invoke(_cmd(), ["--wait", value])
+>       assert result.exit_code == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_duration_type.py:59: AssertionError
+_________________________ test_invalid_durations[1.h] __________________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d711760>, value = '1.h'
+
+    @pytest.mark.parametrize(
+        "value",
+        ["", "   ", "abc", "5x", "-5s", "-5", "1m1h", "30s2m", "1h1h", "1h30", "h", "1.h"],
+    )
+    def test_invalid_durations(runner, value):
+        result = runner.invoke(_cmd(), ["--wait", value])
+>       assert result.exit_code == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_duration_type.py:59: AssertionError
+__________________ test_default_unit_applies_to_bare_numbers ___________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d7119a0>
+
+    def test_default_unit_applies_to_bare_numbers(runner):
+        result = runner.invoke(_cmd(default_unit="m"), ["--wait", "3"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_duration_type.py:65: AssertionError
+__________________________ test_bounds_are_inclusive ___________________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d7132c0>
+
+    def test_bounds_are_inclusive(runner):
+        cli = _cmd(min=timedelta(seconds=10), max=timedelta(minutes=1))
+>       assert runner.invoke(cli, ["--wait", "10s"]).exit_code == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+E        +    where <Result RuntimeError('crucible partial-credit probe')> = invoke(<Command cli>, ['--wait', '10s'])
+E        +      where invoke = <click.testing.CliRunner object at 0x7fe85d7132c0>.invoke
+
+tests/test_crucible_duration_type.py:83: AssertionError
+______________________________ test_below_minimum ______________________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d717aa0>
+
+    def test_below_minimum(runner):
+        cli = _cmd(min=timedelta(seconds=10))
+        result = runner.invoke(cli, ["--wait", "9s"])
+>       assert result.exit_code == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_duration_type.py:90: AssertionError
+______________________________ test_above_maximum ______________________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d712090>
+
+    def test_above_maximum(runner):
+        cli = _cmd(max=timedelta(minutes=1))
+        result = runner.invoke(cli, ["--wait", "61s"])
+>       assert result.exit_code == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_duration_type.py:98: AssertionError
+_______________________ test_default_value_is_converted ________________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d711250>
+
+    def test_default_value_is_converted(runner):
+        @click.command()
+        @click.option("--wait", type=click.Duration(), default="2m", show_default=True)
+        def cli(wait):
+            click.echo(wait.total_seconds())
+    
+>       assert runner.invoke(cli, []).output.strip() == "120.0"
+E       AssertionError: assert '' == '120.0'
+E         
+E         - 120.0
+
+tests/test_crucible_duration_type.py:109: AssertionError
+______________________________ test_envvar_source ______________________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d711880>
+
+    def test_envvar_source(runner):
+        result = runner.invoke(_cmd(), [], env={"WAIT": "1m"}, auto_envvar_prefix=None)
+        # Without an envvar configured, the option stays None.
+        assert result.output.strip() == "none"
+    
+        @click.command()
+        @click.option("--wait", type=click.Duration(), envvar="APP_WAIT")
+        def cli(wait):
+            click.echo(wait.total_seconds())
+    
+        result = CliRunner().invoke(cli, [], env={"APP_WAIT": "1m30s"})
+>       assert result.output.strip() == "90.0"
+E       AssertionError: assert '' == '90.0'
+E         
+E         - 90.0
+
+tests/test_crucible_duration_type.py:144: AssertionError
+________________________ test_equal_min_and_max_allowed ________________________
+
+runner = <click.testing.CliRunner object at 0x7fe85d6c1010>
+
+    def test_equal_min_and_max_allowed(runner):
+        d = click.Duration(min=timedelta(minutes=1), max=timedelta(minutes=1))
+>       assert d.convert("60s", None, None) == timedelta(minutes=1)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_crucible_duration_type.py:149: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:720: in convert
+    parsed = self._parse(str(value))
+             ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Duration, value = '60s'
+
+    def _parse(self, value: str) -> timedelta | None:
+>       raise RuntimeError('crucible partial-credit probe')
+E       RuntimeError: crucible partial-credit probe
+
+src/click/types.py:662: RuntimeError
+__________________________ test_bool_is_not_a_number ___________________________
+
+    def test_bool_is_not_a_number():
+        with pytest.raises(click.BadParameter, match="is not a valid duration"):
+>           click.Duration().convert(True, None, None)
+
+tests/test_crucible_duration_type.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:720: in convert
+    parsed = self._parse(str(value))
+             ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Duration, value = 'True'
+
+    def _parse(self, value: str) -> timedelta | None:
+>       raise RuntimeError('crucible partial-credit probe')
+E       RuntimeError: crucible partial-credit probe
+
+src/click/types.py:662: RuntimeError
+34 failed, 8 passed in 0.16s

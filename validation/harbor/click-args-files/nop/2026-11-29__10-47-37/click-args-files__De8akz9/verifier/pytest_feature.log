@@ -1,0 +1,392 @@
+$ /usr/local/bin/python -m pytest -p crucible_outcomes -p no:cacheprovider -q -rN --color=no tests/test_crucible_args_files.py
+.FFFFFFFFFFFFFFFFFFFFFFF                                                 [100%]
+=================================== FAILURES ===================================
+_____________________________ test_basic_expansion _____________________________
+
+runner = <click.testing.CliRunner object at 0x7f5f52d0fad0>
+
+    def test_basic_expansion(runner):
+        _write("args.txt", "--name alice\n--count 3\n")
+        result = runner.invoke(_cmd(), ["@args.txt"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'args_file_prefix'")>.exit_code
+
+/app/click/tests/test_crucible_args_files.py:45: AssertionError
+______________________ test_expansion_position_preserved _______________________
+
+runner = <click.testing.CliRunner object at 0x7f5f52d0e120>
+
+    def test_expansion_position_preserved(runner):
+        _write("tags.txt", "--tag b\n--tag c\n")
+        result = runner.invoke(_cmd(), ["--tag", "a", "@tags.txt", "--tag", "d"])
+>       assert "tag=['a', 'b', 'c', 'd']" in result.output
+E       assert "tag=['a', 'b', 'c', 'd']" in ''
+E        +  where '' = <Result TypeError("Context.__init__() got an unexpected keyword argument 'args_file_prefix'")>.output
+
+/app/click/tests/test_crucible_args_files.py:52: AssertionError
+___________________ test_later_command_line_values_override ____________________
+
+runner = <click.testing.CliRunner object at 0x7f5f52d85ca0>
+
+    def test_later_command_line_values_override(runner):
+        _write("args.txt", "--name alice\n")
+        result = runner.invoke(_cmd(), ["@args.txt", "--name", "bob"])
+>       assert "name=bob" in result.output
+E       assert 'name=bob' in ''
+E        +  where '' = <Result TypeError("Context.__init__() got an unexpected keyword argument 'args_file_prefix'")>.output
+
+/app/click/tests/test_crucible_args_files.py:58: AssertionError
+____________________ test_comments_blank_lines_and_quoting _____________________
+
+runner = <click.testing.CliRunner object at 0x7f5f52d86330>
+
+    def test_comments_blank_lines_and_quoting(runner):
+        _write(
+            "args.txt",
+            "# leading comment\n\n   \n--name 'Ada Lovelace'\n  # indented comment\n"
+            'file one.txt "file two.txt"\n',
+        )
+        result = runner.invoke(_cmd(), ["@args.txt"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'args_file_prefix'")>.exit_code
+
+/app/click/tests/test_crucible_args_files.py:68: AssertionError
+______________________________ test_nested_files _______________________________
+
+runner = <click.testing.CliRunner object at 0x7f5f52d86f30>
+
+    def test_nested_files(runner):
+        _write("inner.txt", "--count 7\n")
+        _write("outer.txt", "--name nested\n@inner.txt\n")
+        result = runner.invoke(_cmd(), ["@outer.txt"])
+>       assert "name=nested count=7" in result.output
+E       assert 'name=nested count=7' in ''
+E        +  where '' = <Result TypeError("Context.__init__() got an unexpected keyword argument 'args_file_prefix'")>.output
+
+/app/click/tests/test_crucible_args_files.py:77: AssertionError
+_________________________ test_recursive_file_is_error _________________________
+
+runner = <click.testing.CliRunner object at 0x7f5f52d0c350>
+
+    def test_recursive_file_is_error(runner):
+        _write("a.txt", "@b.txt\n")
+        _write("b.txt", "@a.txt\n")
+        result = runner.invoke(_cmd(), ["@a.txt"])
+>       assert result.exit_code == 2
+E       assert 1 == 2
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'args_file_prefix'")>.exit_code
+
+/app/click/tests/test_crucible_args_files.py:84: AssertionError
+______________________ test_self_including_file_is_error _______________________
+
+runner = <click.testing.CliRunner object at 0x7f5f52d0fe00>
+
+    def test_self_including_file_is_error(runner):
+        _write("self.txt", "--count 1\n@self.txt\n")
+        result = runner.invoke(_cmd(), ["@self.txt"])
+>       assert result.exit_code == 2
+E       assert 1 == 2
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'args_file_prefix'")>.exit_code
+
+/app/click/tests/test_crucible_args_files.py:91: AssertionError
+_______________________ test_same_file_twice_is_allowed ________________________
+
+runner = <click.testing.CliRunner object at 0x7f5f52d86630>
+
+    def test_same_file_twice_is_allowed(runner):
+        _write("t.txt", "--tag x\n")
+        result = runner.invoke(_cmd(), ["@t.txt", "@t.txt"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'args_file_prefix'")>.exit_code
+
+/app/click/tests/test_crucible_args_files.py:98: AssertionError
+_______________________ test_missing_file_is_usage_error _______________________
+
+runner = <click.testing.CliRunner object at 0x7f5f52d861b0>
+
+    def test_missing_file_is_usage_error(runner):
+        result = runner.invoke(_cmd(), ["@missing.txt"])
+>       assert result.exit_code == 2
+E       assert 1 == 2
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'args_file_prefix'")>.exit_code
+
+/app/click/tests/test_crucible_args_files.py:104: AssertionError
+_______________________ test_bad_quoting_is_usage_error ________________________
+
+runner = <click.testing.CliRunner object at 0x7f5f52d8c0b0>
+
+    def test_bad_quoting_is_usage_error(runner):
+        _write("bad.txt", "--name 'unterminated\n")
+        result = runner.invoke(_cmd(), ["@bad.txt"])
+>       assert result.exit_code == 2
+E       assert 1 == 2
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'args_file_prefix'")>.exit_code
+
+/app/click/tests/test_crucible_args_files.py:111: AssertionError
+__________________________ test_double_prefix_escapes __________________________
+
+runner = <click.testing.CliRunner object at 0x7f5f52d8c5c0>
+
+    def test_double_prefix_escapes(runner):
+        result = runner.invoke(_cmd(), ["@@handle"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'args_file_prefix'")>.exit_code
+
+/app/click/tests/test_crucible_args_files.py:117: AssertionError
+_______________________ test_bare_prefix_passes_through ________________________
+
+runner = <click.testing.CliRunner object at 0x7f5f52d8cc50>
+
+    def test_bare_prefix_passes_through(runner):
+        result = runner.invoke(_cmd(), ["@"])
+>       assert "files=['@']" in result.output
+E       assert "files=['@']" in ''
+E        +  where '' = <Result TypeError("Context.__init__() got an unexpected keyword argument 'args_file_prefix'")>.output
+
+/app/click/tests/test_crucible_args_files.py:123: AssertionError
+_____________________ test_no_expansion_after_double_dash ______________________
+
+runner = <click.testing.CliRunner object at 0x7f5f52d8fb00>
+
+    def test_no_expansion_after_double_dash(runner):
+        _write("args.txt", "--name alice\n")
+        result = runner.invoke(_cmd(), ["--", "@args.txt"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'args_file_prefix'")>.exit_code
+
+/app/click/tests/test_crucible_args_files.py:129: AssertionError
+______________________________ test_custom_prefix ______________________________
+
+runner = <click.testing.CliRunner object at 0x7f5f52d91850>
+
+    def test_custom_prefix(runner):
+        _write("args.txt", "--name plus\n")
+        result = runner.invoke(_cmd(prefix="+"), ["+args.txt", "@args.txt"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'args_file_prefix'")>.exit_code
+
+/app/click/tests/test_crucible_args_files.py:137: AssertionError
+______________________ test_expansion_reaches_subcommands ______________________
+
+runner = <click.testing.CliRunner object at 0x7f5f52d92f90>
+
+    def test_expansion_reaches_subcommands(runner):
+        @click.group(context_settings={"args_file_prefix": "@"})
+        @click.option("--verbose", is_flag=True)
+        def cli(verbose):
+            click.echo(f"verbose={verbose}")
+    
+        @cli.command()
+        @click.option("--level", type=int)
+        @click.pass_context
+        def run(ctx, level):
+            click.echo(f"level={level} prefix={ctx.args_file_prefix}")
+    
+        _write("args.txt", "--verbose\nrun\n--level 5\n")
+        result = runner.invoke(cli, ["@args.txt"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'args_file_prefix'")>.exit_code
+
+/app/click/tests/test_crucible_args_files.py:156: AssertionError
+______________________ test_tokens_are_not_expanded_twice ______________________
+
+runner = <click.testing.CliRunner object at 0x7f5f52d938c0>
+
+    def test_tokens_are_not_expanded_twice(runner):
+        @click.group(context_settings={"args_file_prefix": "@"})
+        def cli():
+            pass
+    
+        @cli.command()
+        @click.argument("value")
+        def show(value):
+            click.echo(value)
+    
+        _write("args.txt", "show @@literal\n")
+        result = runner.invoke(cli, ["@args.txt"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'args_file_prefix'")>.exit_code
+
+/app/click/tests/test_crucible_args_files.py:172: AssertionError
+_____________________ test_main_keyword_enables_expansion ______________________
+
+runner = <click.testing.CliRunner object at 0x7f5f52d931d0>
+
+    def test_main_keyword_enables_expansion(runner):
+        @click.command()
+        @click.option("--name")
+        def cli(name):
+            click.echo(name)
+    
+        _write("args.txt", "--name viaextra\n")
+        result = runner.invoke(cli, ["@args.txt"], args_file_prefix="@")
+>       assert result.output == "viaextra\n"
+E       AssertionError: assert '' == 'viaextra\n'
+E         
+E         - viaextra
+
+/app/click/tests/test_crucible_args_files.py:184: AssertionError
+____________________ test_context_attribute_and_validation _____________________
+
+    def test_context_attribute_and_validation():
+        cmd = click.Command("x")
+>       assert click.Context(cmd).args_file_prefix is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Context' object has no attribute 'args_file_prefix'
+
+/app/click/tests/test_crucible_args_files.py:189: AttributeError
+_________________ test_resilient_parsing_ignores_missing_file __________________
+
+    def test_resilient_parsing_ignores_missing_file():
+        cli = _cmd()
+>       ctx = cli.make_context("cli", ["@nope.txt"], resilient_parsing=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/app/click/tests/test_crucible_args_files.py:198: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Command cli>, info_name = 'cli', args = ['@nope.txt'], parent = None
+extra = {'resilient_parsing': True, 'args_file_prefix': '@'}
+
+    def make_context(
+        self,
+        info_name: str | None,
+        args: list[str],
+        parent: Context | None = None,
+        **extra: t.Any,
+    ) -> Context:
+        """This function when given an info name and arguments will kick
+        off the parsing and create a new :class:`Context`.  It does not
+        invoke the actual command callback though.
+    
+        To quickly customize the context class used without overriding
+        this method, set the :attr:`context_class` attribute.
+    
+        :param info_name: the info name for this invocation.  Generally this
+                          is the most descriptive name for the script or
+                          command.  For the toplevel script it's usually
+                          the name of the script, for commands below it's
+                          the name of the command.
+        :param args: the arguments to parse as list of strings.
+        :param parent: the parent context if available.
+        :param extra: extra keyword arguments forwarded to the context
+                      constructor.
+    
+        .. versionchanged:: 8.0
+            Added the :attr:`context_class` attribute.
+        """
+        for key, value in self.context_settings.items():
+            if key not in extra:
+                extra[key] = value
+    
+>       ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'
+
+/app/click/src/click/core.py:1361: TypeError
+______________________________ test_absolute_path ______________________________
+
+runner = <click.testing.CliRunner object at 0x7f5f52d8eba0>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-2/test_absolute_path0')
+
+    def test_absolute_path(runner, tmp_path):
+        path = tmp_path / "abs.txt"
+        path.write_text("--count 9\n", encoding="utf-8")
+        result = runner.invoke(_cmd(), [f"@{os.fspath(path)}"])
+>       assert "count=9" in result.output
+E       assert 'count=9' in ''
+E        +  where '' = <Result TypeError("Context.__init__() got an unexpected keyword argument 'args_file_prefix'")>.output
+
+/app/click/tests/test_crucible_args_files.py:206: AssertionError
+_____________________ test_double_dash_token_is_preserved ______________________
+
+runner = <click.testing.CliRunner object at 0x7f5f52d87b00>
+
+    def test_double_dash_token_is_preserved(runner):
+        result = runner.invoke(_cmd(), ["--", "--name"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'args_file_prefix'")>.exit_code
+
+/app/click/tests/test_crucible_args_files.py:211: AssertionError
+_________________ test_resilient_parsing_keeps_recursive_token _________________
+
+    def test_resilient_parsing_keeps_recursive_token():
+        _write("a.txt", "@b.txt\n")
+        _write("b.txt", "@a.txt\n")
+>       ctx = _cmd().make_context("cli", ["@a.txt"], resilient_parsing=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/app/click/tests/test_crucible_args_files.py:219: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Command cli>, info_name = 'cli', args = ['@a.txt'], parent = None
+extra = {'resilient_parsing': True, 'args_file_prefix': '@'}
+
+    def make_context(
+        self,
+        info_name: str | None,
+        args: list[str],
+        parent: Context | None = None,
+        **extra: t.Any,
+    ) -> Context:
+        """This function when given an info name and arguments will kick
+        off the parsing and create a new :class:`Context`.  It does not
+        invoke the actual command callback though.
+    
+        To quickly customize the context class used without overriding
+        this method, set the :attr:`context_class` attribute.
+    
+        :param info_name: the info name for this invocation.  Generally this
+                          is the most descriptive name for the script or
+                          command.  For the toplevel script it's usually
+                          the name of the script, for commands below it's
+                          the name of the command.
+        :param args: the arguments to parse as list of strings.
+        :param parent: the parent context if available.
+        :param extra: extra keyword arguments forwarded to the context
+                      constructor.
+    
+        .. versionchanged:: 8.0
+            Added the :attr:`context_class` attribute.
+        """
+        for key, value in self.context_settings.items():
+            if key not in extra:
+                extra[key] = value
+    
+>       ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'
+
+/app/click/src/click/core.py:1361: TypeError
+__________________ test_missing_file_reason_is_os_error_text ___________________
+
+runner = <click.testing.CliRunner object at 0x7f5f52d0d760>
+
+    def test_missing_file_reason_is_os_error_text(runner):
+        result = runner.invoke(_cmd(), ["@missing.txt"])
+>       assert "Could not read argument file 'missing.txt': No such file or directory\n" in (
+            result.output
+        )
+E       assert "Could not read argument file 'missing.txt': No such file or directory\n" in ''
+E        +  where '' = <Result TypeError("Context.__init__() got an unexpected keyword argument 'args_file_prefix'")>.output
+
+/app/click/tests/test_crucible_args_files.py:225: AssertionError
+23 failed, 1 passed in 0.16s

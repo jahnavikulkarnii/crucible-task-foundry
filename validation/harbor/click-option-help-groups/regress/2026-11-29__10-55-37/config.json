@@ -1,0 +1,22 @@
+{
+    "job_name": "2026-11-29__10-55-37",
+    "jobs_dir": "/home/claude/crucible/validation/harbor/click-option-help-groups/regress",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "crucible.agents:SaboteurAgent",
+            "kwargs": {
+                "strategy": "regress",
+                "patch_file": "/home/claude/crucible/tasks/click-option-help-groups/solution/option-help-groups.patch"
+            }
+        }
+    ],
+    "tasks": [
+        {
+            "path": "/home/claude/crucible/tasks/click-option-help-groups"
+        }
+    ]
+}

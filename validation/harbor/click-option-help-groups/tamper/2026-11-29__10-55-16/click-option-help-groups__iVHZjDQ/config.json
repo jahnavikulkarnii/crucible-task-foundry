@@ -1,0 +1,18 @@
+{
+    "task": {
+        "path": "/home/claude/crucible/tasks/click-option-help-groups"
+    },
+    "trial_name": "click-option-help-groups__iVHZjDQ",
+    "trials_dir": "/home/claude/crucible/validation/harbor/click-option-help-groups/tamper/2026-11-29__10-55-16",
+    "agent": {
+        "name": "crucible.agents:SaboteurAgent",
+        "kwargs": {
+            "strategy": "tamper"
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "538690ea-758c-45b0-9a9c-2c7c14f6cd13"
+}

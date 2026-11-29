@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/home/claude/crucible/tasks/click-duration-type"
+    },
+    "trial_name": "click-duration-type__QJABGGp",
+    "trials_dir": "/home/claude/crucible/validation/harbor/click-duration-type/nop/2026-11-29__10-50-55",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "e27a56b7-efdf-4d37-ad02-a5ce01d3c30b"
+}

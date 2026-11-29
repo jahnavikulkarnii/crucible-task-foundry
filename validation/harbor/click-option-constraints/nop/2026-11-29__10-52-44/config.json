@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-11-29__10-52-44",
+    "jobs_dir": "/home/claude/crucible/validation/harbor/click-option-constraints/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "/home/claude/crucible/tasks/click-option-constraints"
+        }
+    ]
+}

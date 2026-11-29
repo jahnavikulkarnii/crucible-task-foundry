@@ -1,0 +1,40 @@
+{
+    "schema_version": 2,
+    "task": {
+        "name": "click-option-constraints",
+        "type": "local",
+        "digest": "sha256:0c30becc4da20d6a6c492d41a3ad16695f550a2101091cc5174fde1411ca3ec8",
+        "path": "/home/claude/crucible/tasks/click-option-constraints"
+    },
+    "install_only": false,
+    "timeout_multiplier": 1.0,
+    "agent": {
+        "name": "crucible.agents:SaboteurAgent",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {
+            "strategy": "regress",
+            "patch_file": "/home/claude/crucible/tasks/click-option-constraints/solution/option-constraints.patch"
+        },
+        "mcp_servers": []
+    },
+    "bridge_inputs": {},
+    "skills": [],
+    "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": false,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+    },
+    "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+    }
+}

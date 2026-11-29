@@ -1,0 +1,1353 @@
+{
+  "modules": [
+    {
+      "path": "src/click/__init__.py",
+      "lines": 144,
+      "classes": [],
+      "functions": []
+    },
+    {
+      "path": "src/click/_compat.py",
+      "lines": 590,
+      "classes": [],
+      "functions": [
+        {
+          "sig": "is_ascii_encoding(encoding)",
+          "doc": "Checks if a given encoding is ascii."
+        },
+        {
+          "sig": "get_best_encoding(stream)",
+          "doc": "Returns the default stream encoding if not found."
+        },
+        {
+          "sig": "get_binary_stdin()",
+          "doc": ""
+        },
+        {
+          "sig": "get_binary_stdout()",
+          "doc": ""
+        },
+        {
+          "sig": "get_binary_stderr()",
+          "doc": ""
+        },
+        {
+          "sig": "get_text_stdin(encoding, errors)",
+          "doc": ""
+        },
+        {
+          "sig": "get_text_stdout(encoding, errors)",
+          "doc": ""
+        },
+        {
+          "sig": "get_text_stderr(encoding, errors)",
+          "doc": ""
+        },
+        {
+          "sig": "open_stream(filename, mode, encoding, errors, atomic)",
+          "doc": ""
+        },
+        {
+          "sig": "strip_ansi(value)",
+          "doc": ""
+        },
+        {
+          "sig": "should_strip_ansi(stream, color)",
+          "doc": ""
+        },
+        {
+          "sig": "term_len(x)",
+          "doc": ""
+        },
+        {
+          "sig": "isatty(stream)",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "path": "src/click/_termui_impl.py",
+      "lines": 970,
+      "classes": [
+        {
+          "name": "ProgressBar",
+          "doc": "",
+          "methods": [
+            "__init__(self, iterable, length, fill_char, empty_char, bar_template, info_sep, hidden, show_eta, show_percent, show_pos, item_show_func, label, file, color, update_min_steps, width)",
+            "render_finish(self)",
+            "pct(self)",
+            "time_per_iteration(self)",
+            "eta(self)",
+            "format_eta(self)",
+            "format_pos(self)",
+            "format_pct(self)",
+            "format_bar(self)",
+            "format_progress_line(self)",
+            "render_progress(self)",
+            "make_step(self, n_steps)",
+            "update(self, n_steps, current_item)",
+            "finish(self)",
+            "generator(self)"
+          ],
+          "bases": [
+            "t.Generic[V]"
+          ]
+        },
+        {
+          "name": "Editor",
+          "doc": "",
+          "methods": [
+            "__init__(self, editor, env, require_save, extension)",
+            "get_editor(self)",
+            "edit_files(self, filenames)",
+            "edit(self, text)",
+            "edit(self, text)",
+            "edit(self, text)"
+          ],
+          "bases": []
+        }
+      ],
+      "functions": [
+        {
+          "sig": "get_pager_file(color)",
+          "doc": "Context manager."
+        },
+        {
+          "sig": "open_url(url, wait, locate)",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "path": "src/click/_textwrap.py",
+      "lines": 188,
+      "classes": [
+        {
+          "name": "TextWrapper",
+          "doc": "``textwrap.TextWrapper`` variant that measures widths by visible",
+          "methods": [
+            "extra_indent(self, indent)",
+            "indent_only(self, text)"
+          ],
+          "bases": [
+            "textwrap.TextWrapper"
+          ]
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "src/click/_utils.py",
+      "lines": 45,
+      "classes": [
+        {
+          "name": "Sentinel",
+          "doc": "Enum used to define sentinel values.",
+          "methods": [],
+          "bases": [
+            "enum.Enum"
+          ]
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "src/click/_winconsole.py",
+      "lines": 292,
+      "classes": [
+        {
+          "name": "ConsoleStream",
+          "doc": "",
+          "methods": [
+            "__init__(self, text_stream, byte_stream)",
+            "name(self)",
+            "write(self, x)",
+            "writelines(self, lines)",
+            "isatty(self)"
+          ],
+          "bases": []
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "src/click/core.py",
+      "lines": 3825,
+      "classes": [
+        {
+          "name": "ParameterSource",
+          "doc": "This is an :class:`~enum.IntEnum` that indicates the source of a",
+          "methods": [],
+          "bases": [
+            "enum.IntEnum"
+          ]
+        },
+        {
+          "name": "Context",
+          "doc": "The context is a special internal object that holds state relevant",
+          "methods": [
+            "__init__(self, command, parent, info_name, obj, auto_envvar_prefix, default_map, terminal_width, max_content_width, resilient_parsing, allow_extra_args, allow_interspersed_args, ignore_unknown_options, help_option_names, token_normalize_func, color, show_default)",
+            "protected_args(self)",
+            "to_info_dict(self)",
+            "scope(self, cleanup)",
+            "meta(self)",
+            "make_formatter(self)",
+            "with_resource(self, context_manager)",
+            "call_on_close(self, f)",
+            "close(self)",
+            "command_path(self)",
+            "find_root(self)",
+            "find_object(self, object_type)",
+            "ensure_object(self, object_type)",
+            "lookup_default(self, name, call)",
+            "lookup_default(self, name, call)",
+            "lookup_default(self, name, call)",
+            "fail(self, message)",
+            "abort(self)",
+            "exit(self, code)",
+            "get_usage(self)",
+            "get_help(self)",
+            "invoke(self, callback, *args, **kwargs)",
+            "invoke(self, callback, *args, **kwargs)",
+            "invoke(self, callback, *args, **kwargs)",
+            "forward(self, cmd, *args, **kwargs)",
+            "set_parameter_source(self, name, source)",
+            "get_parameter_source(self, name)"
+          ],
+          "bases": []
+        },
+        {
+          "name": "Command",
+          "doc": "Commands are the basic building block of command line interfaces in",
+          "methods": [
+            "__init__(self, name, context_settings, callback, params, help, epilog, short_help, options_metavar, add_help_option, no_args_is_help, hidden, deprecated)",
+            "to_info_dict(self, ctx)",
+            "get_usage(self, ctx)",
+            "get_params(self, ctx)",
+            "format_usage(self, ctx, formatter)",
+            "collect_usage_pieces(self, ctx)",
+            "get_help_option_names(self, ctx)",
+            "get_help_option(self, ctx)",
+            "make_parser(self, ctx)",
+            "get_help(self, ctx)",
+            "get_short_help_str(self, limit)",
+            "format_help(self, ctx, formatter)",
+            "format_help_text(self, ctx, formatter)",
+            "format_options(self, ctx, formatter)",
+            "format_arguments(self, ctx, formatter)",
+            "format_epilog(self, ctx, formatter)",
+            "make_context(self, info_name, args, parent, **extra)",
+            "parse_args(self, ctx, args)",
+            "invoke(self, ctx)",
+            "shell_complete(self, ctx, incomplete)",
+            "main(self, args, prog_name, complete_var, standalone_mode, **extra)",
+            "main(self, args, prog_name, complete_var, standalone_mode, **extra)",
+            "main(self, args, prog_name, complete_var, standalone_mode, windows_expand_args, **extra)"
+          ],
+          "bases": []
+        },
+        {
+          "name": "Group",
+          "doc": "A group is a command that nests other commands (or more groups).",
+          "methods": [
+            "__init__(self, name, commands, invoke_without_command, no_args_is_help, subcommand_metavar, chain, result_callback, **kwargs)",
+            "to_info_dict(self, ctx)",
+            "add_command(self, cmd, name)",
+            "command(self, __func)",
+            "command(self, *args, **kwargs)",
+            "command(self, *args, **kwargs)",
+            "group(self, __func)",
+            "group(self, *args, **kwargs)",
+            "group(self, *args, **kwargs)",
+            "result_callback(self, replace)",
+            "get_command(self, ctx, cmd_name)",
+            "list_commands(self, ctx)",
+            "collect_usage_pieces(self, ctx)",
+            "format_options(self, ctx, formatter)",
+            "format_commands(self, ctx, formatter)",
+            "parse_args(self, ctx, args)",
+            "invoke(self, ctx)",
+            "resolve_command(self, ctx, args)",
+            "shell_complete(self, ctx, incomplete)"
+          ],
+          "bases": [
+            "Command"
+          ]
+        },
+        {
+          "name": "CommandCollection",
+          "doc": "A :class:`Group` that looks up subcommands on other groups. If a command",
+          "methods": [
+            "__init__(self, name, sources, **kwargs)",
+            "add_source(self, group)",
+            "get_command(self, ctx, cmd_name)",
+            "list_commands(self, ctx)"
+          ],
+          "bases": [
+            "Group"
+          ]
+        },
+        {
+          "name": "Parameter",
+          "doc": "A parameter to a command comes in two versions: they are either",
+          "methods": [
+            "__init__(self, param_decls, type, required, default, callback, nargs, multiple, metavar, expose_value, is_eager, envvar, shell_complete, deprecated, help)",
+            "to_info_dict(self)",
+            "human_readable_name(self)",
+            "make_metavar(self, ctx)",
+            "get_default(self, ctx, call)",
+            "get_default(self, ctx, call)",
+            "get_default(self, ctx, call)",
+            "add_to_parser(self, parser, ctx)",
+            "consume_value(self, ctx, opts)",
+            "type_cast_value(self, ctx, value)",
+            "value_is_missing(self, value)",
+            "process_value(self, ctx, value)",
+            "resolve_envvar_value(self, ctx)",
+            "value_from_envvar(self, ctx)",
+            "handle_parse_result(self, ctx, opts, args)",
+            "get_help_record(self, ctx)",
+            "get_usage_pieces(self, ctx)",
+            "get_error_hint(self, ctx)",
+            "shell_complete(self, ctx, incomplete)"
+          ],
+          "bases": [
+            "ABC"
+          ]
+        },
+        {
+          "name": "Option",
+          "doc": "Options are usually optional values on the command line and",
+          "methods": [
+            "__init__(self, param_decls, show_default, prompt, confirmation_prompt, prompt_required, hide_input, is_flag, flag_value, multiple, count, allow_from_autoenv, type, help, hidden, show_choices, show_envvar, deprecated, **attrs)",
+            "is_bool_flag(self)",
+            "flag_activation_value(self)",
+            "to_info_dict(self)",
+            "get_default(self, ctx, call)",
+            "get_error_hint(self, ctx)",
+            "add_to_parser(self, parser, ctx)",
+            "get_help_spec(self, ctx)",
+            "get_help_record(self, ctx)",
+            "get_help_extra(self, ctx)",
+            "prompt_for_value(self, ctx)",
+            "resolve_envvar_value(self, ctx)",
+            "value_from_envvar(self, ctx)",
+            "consume_value(self, ctx, opts)",
+            "process_value(self, ctx, value)"
+          ],
+          "bases": [
+            "Parameter"
+          ]
+        },
+        {
+          "name": "Argument",
+          "doc": "Arguments are positional parameters to a command.  They generally",
+          "methods": [
+            "__init__(self, param_decls, required, help, **attrs)",
+            "human_readable_name(self)",
+            "make_metavar(self, ctx)",
+            "get_usage_pieces(self, ctx)",
+            "get_help_record(self, ctx)",
+            "get_error_hint(self, ctx)",
+            "add_to_parser(self, parser, ctx)"
+          ],
+          "bases": [
+            "Parameter"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "sig": "batch(iterable, batch_size)",
+          "doc": ""
+        },
+        {
+          "sig": "augment_usage_errors(ctx, param)",
+          "doc": "Context manager that attaches extra information to exceptions."
+        },
+        {
+          "sig": "iter_params_for_processing(invocation_order, declaration_order)",
+          "doc": "Returns all declared parameters in the order they should be processed."
+        }
+      ]
+    },
+    {
+      "path": "src/click/decorators.py",
+      "lines": 625,
+      "classes": [],
+      "functions": [
+        {
+          "sig": "pass_context(f)",
+          "doc": "Marks a callback as wanting to receive the current context"
+        },
+        {
+          "sig": "pass_obj(f)",
+          "doc": "Similar to :func:`pass_context`, but only pass the object on the"
+        },
+        {
+          "sig": "make_pass_decorator(object_type, ensure)",
+          "doc": "Given an object type this creates a decorator that will work"
+        },
+        {
+          "sig": "pass_meta_key(key, doc_description)",
+          "doc": "Create a decorator that passes a key from"
+        },
+        {
+          "sig": "command(name)",
+          "doc": ""
+        },
+        {
+          "sig": "command(name, cls, **attrs)",
+          "doc": ""
+        },
+        {
+          "sig": "command(name, cls, **attrs)",
+          "doc": ""
+        },
+        {
+          "sig": "command(name, cls, **attrs)",
+          "doc": ""
+        },
+        {
+          "sig": "command(name, cls, **attrs)",
+          "doc": "Creates a new :class:`Command` and uses the decorated function as"
+        },
+        {
+          "sig": "group(name)",
+          "doc": ""
+        },
+        {
+          "sig": "group(name, cls, **attrs)",
+          "doc": ""
+        },
+        {
+          "sig": "group(name, cls, **attrs)",
+          "doc": ""
+        },
+        {
+          "sig": "group(name, cls, **attrs)",
+          "doc": ""
+        },
+        {
+          "sig": "group(name, cls, **attrs)",
+          "doc": "Creates a new :class:`Group` with a function as callback.  This"
+        },
+        {
+          "sig": "argument(*param_decls, cls, **attrs)",
+          "doc": "Attaches an argument to the command.  All positional arguments are"
+        },
+        {
+          "sig": "option(*param_decls, cls, **attrs)",
+          "doc": "Attaches an option to the command.  All positional arguments are"
+        },
+        {
+          "sig": "confirmation_option(*param_decls, **kwargs)",
+          "doc": "Add a ``--yes`` option which shows a prompt before continuing if"
+        },
+        {
+          "sig": "password_option(*param_decls, **kwargs)",
+          "doc": "Add a ``--password`` option which prompts for a password, hiding"
+        },
+        {
+          "sig": "version_option(version, *param_decls, package_name, prog_name, message, **kwargs)",
+          "doc": "Add a ``--version`` option which immediately prints the version"
+        },
+        {
+          "sig": "custom_version_option(callback, *param_decls, **kwargs)",
+          "doc": "Add a ``--version`` option whose output is produced by ``callback``."
+        },
+        {
+          "sig": "help_option(*param_decls, **kwargs)",
+          "doc": "Pre-configured ``--help`` option which immediately prints the help page"
+        }
+      ]
+    },
+    {
+      "path": "src/click/exceptions.py",
+      "lines": 378,
+      "classes": [
+        {
+          "name": "ClickException",
+          "doc": "An exception that Click can handle and show to the user.",
+          "methods": [
+            "__init__(self, message)",
+            "format_message(self)",
+            "show(self, file)"
+          ],
+          "bases": [
+            "Exception"
+          ]
+        },
+        {
+          "name": "UsageError",
+          "doc": "An internal exception that signals a usage error.  This typically",
+          "methods": [
+            "__init__(self, message, ctx)",
+            "show(self, file)"
+          ],
+          "bases": [
+            "ClickException"
+          ]
+        },
+        {
+          "name": "BadParameter",
+          "doc": "An exception that formats out a standardized error message for a",
+          "methods": [
+            "__init__(self, message, ctx, param, param_hint)",
+            "format_message(self)"
+          ],
+          "bases": [
+            "UsageError"
+          ]
+        },
+        {
+          "name": "MissingParameter",
+          "doc": "Raised if click required an option or argument but it was not",
+          "methods": [
+            "__init__(self, message, ctx, param, param_hint, param_type)",
+            "format_message(self)"
+          ],
+          "bases": [
+            "BadParameter"
+          ]
+        },
+        {
+          "name": "NoSuchOption",
+          "doc": "Raised if Click attempted to handle an option that does not exist.",
+          "methods": [
+            "__init__(self, option_name, message, possibilities, ctx)",
+            "format_message(self)"
+          ],
+          "bases": [
+            "UsageError"
+          ]
+        },
+        {
+          "name": "NoSuchCommand",
+          "doc": "Raised if Click attempted to handle a command that does not exist.",
+          "methods": [
+            "__init__(self, command_name, message, possibilities, ctx)",
+            "format_message(self)"
+          ],
+          "bases": [
+            "UsageError"
+          ]
+        },
+        {
+          "name": "BadOptionUsage",
+          "doc": "Raised if an option is generally supplied but the use of the option",
+          "methods": [
+            "__init__(self, option_name, message, ctx)"
+          ],
+          "bases": [
+            "UsageError"
+          ]
+        },
+        {
+          "name": "BadArgumentUsage",
+          "doc": "Raised if an argument is generally supplied but the use of the argument",
+          "methods": [],
+          "bases": [
+            "UsageError"
+          ]
+        },
+        {
+          "name": "NoArgsIsHelpError",
+          "doc": "",
+          "methods": [
+            "__init__(self, ctx)",
+            "show(self, file)"
+          ],
+          "bases": [
+            "UsageError"
+          ]
+        },
+        {
+          "name": "FileError",
+          "doc": "Raised if a file cannot be opened.",
+          "methods": [
+            "__init__(self, filename, hint)",
+            "format_message(self)"
+          ],
+          "bases": [
+            "ClickException"
+          ]
+        },
+        {
+          "name": "Abort",
+          "doc": "An internal signalling exception that signals Click to abort.",
+          "methods": [],
+          "bases": [
+            "RuntimeError"
+          ]
+        },
+        {
+          "name": "Exit",
+          "doc": "An exception that indicates that the application should exit with some",
+          "methods": [
+            "__init__(self, code)"
+          ],
+          "bases": [
+            "RuntimeError"
+          ]
+        }
+      ],
+      "functions": []
+    },
+    {
+      "path": "src/click/formatting.py",
+      "lines": 320,
+      "classes": [
+        {
+          "name": "HelpFormatter",
+          "doc": "This class helps with formatting text-based help pages.  It's",
+          "methods": [
+            "__init__(self, indent_increment, width, max_width)",
+            "write(self, string)",
+            "indent(self)",
+            "dedent(self)",
+            "write_usage(self, prog, args, prefix)",
+            "write_heading(self, heading)",
+            "write_paragraph(self)",
+            "write_text(self, text)",
+            "write_dl(self, rows, col_max, col_spacing)",
+            "section(self, name)",
+            "indentation(self)",
+            "getvalue(self)"
+          ],
+          "bases": []
+        }
+      ],
+      "functions": [
+        {
+          "sig": "measure_table(rows)",
+          "doc": ""
+        },
+        {
+          "sig": "iter_rows(rows, col_count)",
+          "doc": ""
+        },
+        {
+          "sig": "wrap_text(text, width, initial_indent, subsequent_indent, preserve_paragraphs)",
+          "doc": "A helper function that intelligently wraps text.  By default, it"
+        },
+        {
+          "sig": "join_options(options)",
+          "doc": "Given a list of option strings this joins them in the most appropriate"
+        }
+      ]
+    },
+    {
+      "path": "src/click/globals.py",
+      "lines": 67,
+      "classes": [],
+      "functions": [
+        {
+          "sig": "get_current_context(silent)",
+          "doc": ""
+        },
+        {
+          "sig": "get_current_context(silent)",
+          "doc": ""
+        },
+        {
+          "sig": "get_current_context(silent)",
+          "doc": "Returns the current click context.  This can be used as a way to"
+        },
+        {
+          "sig": "push_context(ctx)",
+          "doc": "Pushes a new context to the current stack."
+        },
+        {
+          "sig": "pop_context()",
+          "doc": "Removes the top level from the stack."
+        },
+        {
+          "sig": "resolve_color_default(color)",
+          "doc": "Internal helper to get the default value of the color flag.  If a"
+        }
+      ]
+    },
+    {
+      "path": "src/click/parser.py",
+      "lines": 533,
+      "classes": [],
+      "functions": []
+    },
+    {
+      "path": "src/click/shell_completion.py",
+      "lines": 796,
+      "classes": [
+        {
+          "name": "CompletionItem",
+          "doc": "Represents a completion value and metadata about the value. The",
+          "methods": [
+            "__init__(self, value, type, help, **kwargs)"
+          ],
+          "bases": [
+            "t.Generic[_ValueT_co]"
+          ]
+        },
+        {
+          "name": "ShellComplete",
+          "doc": "Base class for providing shell completion support. A subclass for",
+          "methods": [
+            "__init__(self, cli, ctx_args, prog_name, complete_var)",
+            "func_name(self)",
+            "source_vars(self)",
+            "source(self)",
+            "get_completion_args(self)",
+            "get_completions(self, args, incomplete)",
+            "format_completion(self, item)",
+            "complete(self)"
+          ],
+          "bases": []
+        },
+        {
+          "name": "BashComplete",
+          "doc": "Shell completion for Bash.",
+          "methods": [
+            "source(self)",
+            "get_completion_args(self)",
+            "format_completion(self, item)"
+          ],
+          "bases": [
+            "ShellComplete"
+          ]
+        },
+        {
+          "name": "ZshComplete",
+          "doc": "Shell completion for Zsh.",
+          "methods": [
+            "get_completion_args(self)",
+            "format_completion(self, item)"
+          ],
+          "bases": [
+            "ShellComplete"
+          ]
+        },
+        {
+          "name": "FishComplete",
+          "doc": "Shell completion for Fish.",
+          "methods": [
+            "get_completion_args(self)",
+            "format_completion(self, item)"
+          ],
+          "bases": [
+            "ShellComplete"
+          ]
+        },
+        {
+          "name": "PowerShellComplete",
+          "doc": "Shell completion for PowerShell (Windows PowerShell 5.1+ and pwsh 7+).",
+          "methods": [
+            "get_completion_args(self)",
+            "format_completion(self, item)"
+          ],
+          "bases": [
+            "ShellComplete"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "sig": "shell_complete(cli, ctx_args, prog_name, complete_var, instruction)",
+          "doc": "Perform shell completion for the given CLI program."
+        },
+        {
+          "sig": "add_completion_class(cls, name)",
+          "doc": "Register a :class:`ShellComplete` subclass under the given name."
+        },
+        {
+          "sig": "get_completion_class(shell)",
+          "doc": ""
+        },
+        {
+          "sig": "get_completion_class(shell)",
+          "doc": ""
+        },
+        {
+          "sig": "get_completion_class(shell)",
+          "doc": ""
+        },
+        {
+          "sig": "get_completion_class(shell)",
+          "doc": ""
+        },
+        {
+          "sig": "get_completion_class(shell)",
+          "doc": "Look up a registered :class:`ShellComplete` subclass by the name"
+        },
+        {
+          "sig": "split_arg_string(string)",
+          "doc": "Split an argument string as with :func:`shlex.split`, but don't"
+        }
+      ]
+    },
+    {
+      "path": "src/click/termui.py",
+      "lines": 1024,
+      "classes": [],
+      "functions": [
+        {
+          "sig": "hidden_prompt_func(prompt)",
+          "doc": ""
+        },
+        {
+          "sig": "prompt(text, default, hide_input, confirmation_prompt, type, value_proc, prompt_suffix, show_default, err, show_choices)",
+          "doc": ""
+        },
+        {
+          "sig": "prompt(text, default, hide_input, confirmation_prompt, type, value_proc, prompt_suffix, show_default, err, show_choices)",
+          "doc": ""
+        },
+        {
+          "sig": "prompt(text, default, hide_input, confirmation_prompt, type, value_proc, prompt_suffix, show_default, err, show_choices)",
+          "doc": "Prompts a user for input.  This is a convenience function that can"
+        },
+        {
+          "sig": "confirm(text, default, abort, prompt_suffix, show_default, err)",
+          "doc": "Prompts for confirmation (yes/no question)."
+        },
+        {
+          "sig": "get_pager_file(color)",
+          "doc": "Context manager."
+        },
+        {
+          "sig": "echo_via_pager(text_or_generator, color)",
+          "doc": "This function takes a text and shows it via an environment specific"
+        },
+        {
+          "sig": "progressbar(length, label, hidden, show_eta, show_percent, show_pos, fill_char, empty_char, bar_template, info_sep, width, file, color, update_min_steps)",
+          "doc": ""
+        },
+        {
+          "sig": "progressbar(iterable, length, label, hidden, show_eta, show_percent, show_pos, item_show_func, fill_char, empty_char, bar_template, info_sep, width, file, color, update_min_steps)",
+          "doc": ""
+        },
+        {
+          "sig": "progressbar(iterable, length, label, hidden, show_eta, show_percent, show_pos, item_show_func, fill_char, empty_char, bar_template, info_sep, width, file, color, update_min_steps)",
+          "doc": "This function creates an iterable context manager that can be used"
+        },
+        {
+          "sig": "clear()",
+          "doc": "Clears the terminal screen.  This will have the effect of clearing"
+        },
+        {
+          "sig": "style(text, fg, bg, bold, dim, underline, overline, italic, blink, reverse, strikethrough, reset)",
+          "doc": "Styles a text with ANSI styles and returns the new string.  By"
+        },
+        {
+          "sig": "unstyle(text)",
+          "doc": "Removes ANSI styling information from a string.  Usually it's not"
+        },
+        {
+          "sig": "secho(message, file, nl, err, color, **styles)",
+          "doc": "This function combines :func:`echo` and :func:`style` into one"
+        },
+        {
+          "sig": "edit(text, editor, env, require_save, extension)",
+          "doc": ""
+        },
+        {
+          "sig": "edit(text, editor, env, require_save, extension)",
+          "doc": ""
+        },
+        {
+          "sig": "edit(text, editor, env, require_save, extension, filename)",
+          "doc": ""
+        },
+        {
+          "sig": "edit(text, editor, env, require_save, extension, filename)",
+          "doc": "Edits the given text in the defined editor.  If an editor is given"
+        },
+        {
+          "sig": "launch(url, wait, locate)",
+          "doc": "This function launches the given URL (or filename) in the default"
+        },
+        {
+          "sig": "getchar(echo)",
+          "doc": "Fetches a single character from the terminal and returns it.  This"
+        },
+        {
+          "sig": "raw_terminal()",
+          "doc": ""
+        },
+        {
+          "sig": "pause(info, err)",
+          "doc": "This command stops execution and waits for the user to press any"
+        }
+      ]
+    },
+    {
+      "path": "src/click/testing.py",
+      "lines": 796,
+      "classes": [
+        {
+          "name": "EchoingStdin",
+          "doc": "",
+          "methods": [
+            "__init__(self, input, output)",
+            "read(self, n)",
+            "read1(self, n)",
+            "readline(self, n)",
+            "readlines(self)"
+          ],
+          "bases": []
+        },
+        {
+          "name": "BytesIOCopy",
+          "doc": "Patch ``io.BytesIO`` to let the written stream be copied to another.",
+          "methods": [
+            "__init__(self, copy_to)",
+            "flush(self)",
+            "write(self, b)"
+          ],
+          "bases": [
+            "io.BytesIO"
+          ]
+        },
+        {
+          "name": "StreamMixer",
+          "doc": "Mixes `<stdout>` and `<stderr>` streams.",
+          "methods": [
+            "__init__(self)"
+          ],
+          "bases": []
+        },
+        {
+          "name": "Result",
+          "doc": "Holds the captured result of an invoked CLI script.",
+          "methods": [
+            "__init__(self, runner, stdout_bytes, stderr_bytes, output_bytes, return_value, exit_code, exception, exc_info)",
+            "output(self)",
+            "stdout(self)",
+            "stderr(self)"
+          ],
+          "bases": []
+        },
+        {
+          "name": "CliRunner",
+          "doc": "The CLI runner provides functionality to invoke a Click command line",
+          "methods": [
+            "__init__(self, charset, env, echo_stdin, catch_exceptions, capture)",
+            "get_default_prog_name(self, cli)",
+            "make_env(self, overrides)",
+            "isolation(self, input, env, color)",
+            "invoke(self, cli, args, input, env, catch_exceptions, color, **extra)",
+            "isolated_filesystem(self, temp_dir)"
+          ],
+          "bases": []
+        }
+      ],
+      "functions": [
+        {
+          "sig": "make_input_stream(input, charset)",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "path": "src/click/types.py",
+      "lines": 1437,
+      "classes": [
+        {
+          "name": "ParamTypeInfoDict",
+          "doc": "",
+          "methods": [],
+          "bases": [
+            "t.TypedDict"
+          ]
+        },
+        {
+          "name": "ParamType",
+          "doc": "Represents the type of a parameter. Validates and converts values",
+          "methods": [
+            "to_info_dict(self)",
+            "get_metavar(self, param, ctx)",
+            "get_missing_message(self, param, ctx)",
+            "convert(self, value, param, ctx)",
+            "split_envvar_value(self, rv)",
+            "fail(self, message, param, ctx)",
+            "shell_complete(self, ctx, param, incomplete)"
+          ],
+          "bases": [
+            "t.Generic[_ValueT_co, _InputT_contra]",
+            "abc.ABC"
+          ]
+        },
+        {
+          "name": "CompositeParamType",
+          "doc": "",
+          "methods": [
+            "arity(self)"
+          ],
+          "bases": [
+            "ParamType[_ValueT_co]"
+          ]
+        },
+        {
+          "name": "FuncParamType",
+          "doc": "",
+          "methods": [
+            "__init__(self, func)",
+            "to_info_dict(self)",
+            "convert(self, value, param, ctx)"
+          ],
+          "bases": [
+            "ParamType[_ValueT_co]",
+            "t.Generic[_ValueT_contra, _ValueT_co]"
+          ]
+        },
+        {
+          "name": "UnprocessedParamType",
+          "doc": "",
+          "methods": [
+            "convert(self, value, param, ctx)"
+          ],
+          "bases": [
+            "ParamType[t.Any]"
+          ]
+        },
+        {
+          "name": "StringParamType",
+          "doc": "",
+          "methods": [
+            "convert(self, value, param, ctx)"
+          ],
+          "bases": [
+            "ParamType[str]"
+          ]
+        },
+        {
+          "name": "Choice",
+          "doc": "The choice type allows a value to be checked against a fixed set",
+          "methods": [
+            "__init__(self, choices, case_sensitive)",
+            "to_info_dict(self)",
+            "normalize_choice(self, choice, ctx)",
+            "get_metavar(self, param, ctx)",
+            "get_missing_message(self, param, ctx)",
+            "convert(self, value, param, ctx)",
+            "get_invalid_choice_message(self, value, ctx)",
+            "shell_complete(self, ctx, param, incomplete)"
+          ],
+          "bases": [
+            "ParamType[_ValueT_co]",
+            "t.Generic[_ValueT_co]"
+          ]
+        },
+        {
+          "name": "DateTimeInfoDict",
+          "doc": "",
+          "methods": [],
+          "bases": [
+            "ParamTypeInfoDict"
+          ]
+        },
+        {
+          "name": "DateTime",
+          "doc": "The DateTime type converts date strings into `datetime` objects.",
+          "methods": [
+            "__init__(self, formats)",
+            "to_info_dict(self)",
+            "get_metavar(self, param, ctx)",
+            "convert(self, value, param, ctx)"
+          ],
+          "bases": [
+            "ParamType[datetime]"
+          ]
+        },
+        {
+          "name": "IntParamType",
+          "doc": "",
+          "methods": [],
+          "bases": [
+            "_NumberParamTypeBase[t.SupportsInt | t.SupportsIndex, int]"
+          ]
+        },
+        {
+          "name": "IntRange",
+          "doc": "Restrict an :data:`click.INT` value to a range of accepted",
+          "methods": [],
+          "bases": [
+            "_NumberRangeBase[int, int]",
+            "IntParamType"
+          ]
+        },
+        {
+          "name": "FloatParamType",
+          "doc": "",
+          "methods": [],
+          "bases": [
+            "_NumberParamTypeBase[t.SupportsFloat | t.SupportsIndex, float]"
+          ]
+        },
+        {
+          "name": "FloatRange",
+          "doc": "Restrict a :data:`click.FLOAT` value to a range of accepted",
+          "methods": [
+            "__init__(self, min, max, min_open, max_open, clamp)"
+          ],
+          "bases": [
+            "_NumberRangeBase[float, float]",
+            "FloatParamType"
+          ]
+        },
+        {
+          "name": "BoolParamType",
+          "doc": "",
+          "methods": [
+            "str_to_bool(value)",
+            "convert(self, value, param, ctx)"
+          ],
+          "bases": [
+            "ParamType[bool]"
+          ]
+        },
+        {
+          "name": "UUIDParameterType",
+          "doc": "",
+          "methods": [
+            "convert(self, value, param, ctx)"
+          ],
+          "bases": [
+            "ParamType[uuid.UUID]"
+          ]
+        },
+        {
+          "name": "FileInfoDict",
+          "doc": "",
+          "methods": [],
+          "bases": [
+            "ParamTypeInfoDict"
+          ]
+        },
+        {
+          "name": "File",
+          "doc": "Declares a parameter to be a file for reading or writing.  The file",
+          "methods": [
+            "__init__(self, mode, encoding, errors, lazy, atomic)",
+            "to_info_dict(self)",
+            "resolve_lazy_flag(self, value)",
+            "convert(self, value, param, ctx)",
+            "shell_complete(self, ctx, param, incomplete)"
+          ],
+          "bases": [
+            "ParamType[t.IO[t.Any]]"
+          ]
+        },
+        {
+          "name": "PathInfoDict",
+          "doc": "",
+          "methods": [],
+          "bases": [
+            "ParamTypeInfoDict"
+          ]
+        },
+        {
+          "name": "Path",
+          "doc": "The ``Path`` type is similar to the :class:`File` type, but",
+          "methods": [
+            "__init__(self, exists, file_okay, dir_okay, writable, readable, resolve_path, allow_dash, path_type, executable)",
+            "to_info_dict(self)",
+            "coerce_path_result(self, value)",
+            "convert(self, value, param, ctx)",
+            "shell_complete(self, ctx, param, incomplete)"
+          ],
+          "bases": [
+            "ParamType[_PathT_co, str | os.PathLike[str]]",
+            "t.Generic[_PathT_co]"
+          ]
+        },
+        {
+          "name": "TupleInfoDict",
+          "doc": "",
+          "methods": [],
+          "bases": [
+            "ParamTypeInfoDict"
+          ]
+        },
+        {
+          "name": "Tuple",
+          "doc": "The default behavior of Click is to apply a type on a value directly.",
+          "methods": [
+            "__init__(self, types)",
+            "to_info_dict(self)",
+            "name(self)",
+            "arity(self)",
+            "convert(self, value, param, ctx)"
+          ],
+          "bases": [
+            "CompositeParamType[tuple[t.Any, ...]]"
+          ]
+        },
+        {
+          "name": "OptionHelpExtra",
+          "doc": "",
+          "methods": [],
+          "bases": [
+            "t.TypedDict"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "sig": "convert_type(ty, default)",
+          "doc": ""
+        },
+        {
+          "sig": "convert_type(ty, default)",
+          "doc": ""
+        },
+        {
+          "sig": "convert_type(ty, default)",
+          "doc": ""
+        },
+        {
+          "sig": "convert_type(ty, default)",
+          "doc": "Find the most appropriate :class:`ParamType` for the given Python"
+        }
+      ]
+    },
+    {
+      "path": "src/click/utils.py",
+      "lines": 676,
+      "classes": [],
+      "functions": [
+        {
+          "sig": "make_str(value)",
+          "doc": "Converts a value into a valid string."
+        },
+        {
+          "sig": "echo(message, file, nl, err, color)",
+          "doc": "Print a message and newline to stdout or a file. This should be"
+        },
+        {
+          "sig": "open_file(filename, mode, encoding, errors, lazy, atomic)",
+          "doc": "Open a file, with extra behavior to handle ``'-'`` to indicate"
+        },
+        {
+          "sig": "format_filename(filename, shorten)",
+          "doc": "Format a filename as a string for display. Ensures the filename can be"
+        },
+        {
+          "sig": "get_app_dir(app_name, roaming, force_posix)",
+          "doc": "Returns the config folder for the application.  The default behavior"
+        }
+      ]
+    }
+  ],
+  "test_files": [
+    "tests/test_abort_interrupt.py",
+    "tests/test_arguments.py",
+    "tests/test_basic.py",
+    "tests/test_chain.py",
+    "tests/test_command_decorators.py",
+    "tests/test_commands.py",
+    "tests/test_compat.py",
+    "tests/test_context.py",
+    "tests/test_custom_classes.py",
+    "tests/test_defaults.py",
+    "tests/test_deprecations.py",
+    "tests/test_exceptions/test_FileError.py",
+    "tests/test_formatting.py",
+    "tests/test_imports.py",
+    "tests/test_info_dict.py",
+    "tests/test_normalization.py",
+    "tests/test_options.py",
+    "tests/test_parser.py",
+    "tests/test_shell_completion.py",
+    "tests/test_stream_lifecycle.py",
+    "tests/test_termui.py",
+    "tests/test_testing.py",
+    "tests/test_types/test_Choice.py",
+    "tests/test_types/test_File.py",
+    "tests/test_types/test_FloatRange.py",
+    "tests/test_types/test_FuncParamType.py",
+    "tests/test_types/test_IntRange.py",
+    "tests/test_types/test_ParamType.py",
+    "tests/test_types/test_Path.py",
+    "tests/test_types/test_convert_type.py",
+    "tests/test_utils/test_KeepOpenFile.py",
+    "tests/test_utils/test_LazyFile.py",
+    "tests/test_utils/test__detect_program_name.py",
+    "tests/test_utils/test__expand_args.py",
+    "tests/test_utils/test_confirm.py",
+    "tests/test_utils/test_echo.py",
+    "tests/test_utils/test_echo_via_pager.py",
+    "tests/test_utils/test_format_filename.py",
+    "tests/test_utils/test_make_default_short_help.py",
+    "tests/test_utils/test_open_file.py",
+    "tests/test_utils/test_prompt.py",
+    "tests/test_utils/test_sentinel.py",
+    "tests/test_utils/test_style.py"
+  ],
+  "exports": [
+    "Abort",
+    "Argument",
+    "BOOL",
+    "BadArgumentUsage",
+    "BadOptionUsage",
+    "BadParameter",
+    "Choice",
+    "ClickException",
+    "Command",
+    "CommandCollection",
+    "Context",
+    "DateTime",
+    "FLOAT",
+    "File",
+    "FileError",
+    "FloatRange",
+    "Group",
+    "HelpFormatter",
+    "INT",
+    "IntRange",
+    "MissingParameter",
+    "NoSuchCommand",
+    "NoSuchOption",
+    "Option",
+    "ParamType",
+    "Parameter",
+    "ParameterSource",
+    "Path",
+    "STRING",
+    "Tuple",
+    "UNPROCESSED",
+    "UUID",
+    "UsageError",
+    "annotations",
+    "argument",
+    "clear",
+    "command",
+    "confirm",
+    "confirmation_option",
+    "custom_version_option",
+    "echo",
+    "echo_via_pager",
+    "edit",
+    "format_filename",
+    "get_app_dir",
+    "get_current_context",
+    "get_pager_file",
+    "getchar",
+    "group",
+    "help_option",
+    "launch",
+    "make_pass_decorator",
+    "open_file",
+    "option",
+    "pass_context",
+    "pass_obj",
+    "password_option",
+    "pause",
+    "progressbar",
+    "prompt",
+    "secho",
+    "style",
+    "unstyle",
+    "version_option",
+    "wrap_text"
+  ]
+}

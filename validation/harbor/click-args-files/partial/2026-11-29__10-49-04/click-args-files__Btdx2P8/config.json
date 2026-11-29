@@ -1,0 +1,20 @@
+{
+    "task": {
+        "path": "/home/claude/crucible/tasks/click-args-files"
+    },
+    "trial_name": "click-args-files__Btdx2P8",
+    "trials_dir": "/home/claude/crucible/validation/harbor/click-args-files/partial/2026-11-29__10-49-04",
+    "agent": {
+        "name": "crucible.agents:SaboteurAgent",
+        "kwargs": {
+            "strategy": "partial",
+            "patch_file": "/home/claude/crucible/tasks/click-args-files/solution/args-files.patch",
+            "break_at": "src/click/core.py:2907"
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "0e5a5cec-ea9d-40ed-9bd7-09255f9c035b"
+}

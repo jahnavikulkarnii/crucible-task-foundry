@@ -1,0 +1,36 @@
+# Crucible repository profile: pallets/click
+# A profile is the only repository-specific input to the pipeline.
+
+[repo]
+name = "pallets/click"
+url = "https://github.com/pallets/click.git"
+# Release tag 8.5.1 (annotated tag object 57292a92...). base_commit is the
+# 40-character commit the tag points to; the pipeline verifies both.
+ref = "8.5.1"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+license_url = "https://github.com/pallets/click/blob/8.5.1/LICENSE.txt"
+language = "python"
+source_dirs = ["src/click"]
+test_dir = "tests"
+
+[runtime]
+base_image = "python:3.12-slim"
+python = "3.12"
+test_framework = "pytest"
+# Fully pinned so the sandbox, the Docker image and the verifier resolve identical test tooling.
+test_deps = ["pytest==9.2.0", "pluggy==1.7.0", "iniconfig==2.3.1", "packaging==26.4", "Pygments==2.21.0"]
+install = "python -m pip install -e ."
+# Container paths
+workdir = "/app/click"
+
+[generation]
+tasks = 5
+candidates = 10
+min_feature_tests = 8
+mutation_threshold = 0.80
+hardening_target = 0.97
+max_mutants_per_task = 80
+flake_reruns = 3
+repair_attempts = 3
+max_pairwise_similarity = 0.35

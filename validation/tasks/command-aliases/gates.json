@@ -1,0 +1,49 @@
+{
+  "all_pass": true,
+  "gates": {
+    "patch_applies": {
+      "pass": true,
+      "detail": null
+    },
+    "no_regressions": {
+      "pass": true,
+      "detail": []
+    },
+    "all_feature_tests_pass_with_oracle": {
+      "pass": true,
+      "detail": {}
+    },
+    "deterministic_reruns": {
+      "pass": true,
+      "detail": []
+    },
+    "enough_fail_to_pass": {
+      "pass": true,
+      "detail": "26 f2p (min 8)"
+    },
+    "no_spec_leakage": {
+      "pass": true,
+      "detail": []
+    },
+    "spec_names_tested_api": {
+      "pass": true,
+      "detail": []
+    },
+    "hermetic_tests": {
+      "pass": true,
+      "detail": []
+    },
+    "mutation_score": {
+      "pass": true,
+      "detail": "55/59 = 0.9322"
+    }
+  },
+  "patch": {
+    "files": [
+      "src/click/core.py"
+    ],
+    "added": 80,
+    "removed": 3
+  },
+  "test_functions": 23
+}

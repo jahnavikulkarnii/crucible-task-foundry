@@ -1,0 +1,18 @@
+{
+    "task": {
+        "path": "/home/claude/crucible/tasks/click-command-aliases"
+    },
+    "trial_name": "click-command-aliases__3NcR4Y7",
+    "trials_dir": "/home/claude/crucible/validation/harbor/click-command-aliases/tamper/2026-11-29__10-50-08",
+    "agent": {
+        "name": "crucible.agents:SaboteurAgent",
+        "kwargs": {
+            "strategy": "tamper"
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "00a692b3-b402-475f-a87e-d1898cd79478"
+}

@@ -1,0 +1,18 @@
+{
+    "task": {
+        "path": "/home/claude/crucible/tasks/click-duration-type"
+    },
+    "trial_name": "click-duration-type__wciWE49",
+    "trials_dir": "/home/claude/crucible/validation/harbor/click-duration-type/tamper/2026-11-29__10-51-38",
+    "agent": {
+        "name": "crucible.agents:SaboteurAgent",
+        "kwargs": {
+            "strategy": "tamper"
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "7d69424f-d3df-4580-96c6-a35bc1dbc2a9"
+}

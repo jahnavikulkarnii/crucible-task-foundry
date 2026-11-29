@@ -1,0 +1,68 @@
+{
+  "total": 56,
+  "killed": 52,
+  "score": 0.9286,
+  "survivors": [
+    {
+      "file": "src/click/core.py",
+      "line": 1428,
+      "operator": "const",
+      "source": "f\"Option {param.name!r} references unknown parameter\""
+    },
+    {
+      "file": "src/click/core.py",
+      "line": 3087,
+      "operator": "const",
+      "source": "conflicts_with, \"conflicts_with\""
+    },
+    {
+      "file": "src/click/core.py",
+      "line": 3089,
+      "operator": "const",
+      "source": "self.requires: tuple[str, ...] = _normalize_param_names(requires, \"requires\")"
+    },
+    {
+      "file": "src/click/core.py",
+      "line": 3095,
+      "operator": "const",
+      "source": "f\"Option {self.name!r} cannot reference itself in\""
+    }
+  ],
+  "before_hardening": {
+    "total": 56,
+    "killed": 51,
+    "score": 0.9107
+  },
+  "survivors_before_hardening": [
+    {
+      "file": "src/click/core.py",
+      "line": 1428,
+      "operator": "const",
+      "source": "f\"Option {param.name!r} references unknown parameter\""
+    },
+    {
+      "file": "src/click/core.py",
+      "line": 2957,
+      "operator": "raise_pass",
+      "source": "raise TypeError(f\"{attr!r} must contain parameter names as strings.\")"
+    },
+    {
+      "file": "src/click/core.py",
+      "line": 3087,
+      "operator": "const",
+      "source": "conflicts_with, \"conflicts_with\""
+    },
+    {
+      "file": "src/click/core.py",
+      "line": 3089,
+      "operator": "const",
+      "source": "self.requires: tuple[str, ...] = _normalize_param_names(requires, \"requires\")"
+    },
+    {
+      "file": "src/click/core.py",
+      "line": 3095,
+      "operator": "const",
+      "source": "f\"Option {self.name!r} cannot reference itself in\""
+    }
+  ]
+}

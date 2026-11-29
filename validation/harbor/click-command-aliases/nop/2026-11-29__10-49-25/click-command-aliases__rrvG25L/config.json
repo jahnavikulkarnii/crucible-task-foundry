@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/home/claude/crucible/tasks/click-command-aliases"
+    },
+    "trial_name": "click-command-aliases__rrvG25L",
+    "trials_dir": "/home/claude/crucible/validation/harbor/click-command-aliases/nop/2026-11-29__10-49-25",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "f760f402-1e06-486c-8ca0-db0abbd398a7"
+}

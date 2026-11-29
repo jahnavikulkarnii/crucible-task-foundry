@@ -1,0 +1,62 @@
+{
+  "total": 59,
+  "killed": 55,
+  "score": 0.9322,
+  "survivors": [
+    {
+      "file": "src/click/core.py",
+      "line": 1831,
+      "operator": "const",
+      "source": "raise ValueError(f\"Command {name!r} cannot use its own name as an alias.\")"
+    },
+    {
+      "file": "src/click/core.py",
+      "line": 1845,
+      "operator": "const",
+      "source": "f\"Alias {alias!r} of {name!r} is already used by\""
+    },
+    {
+      "file": "src/click/core.py",
+      "line": 2020,
+      "operator": "return_none",
+      "source": "return cmd_name"
+    },
+    {
+      "file": "src/click/core.py",
+      "line": 2186,
+      "operator": "boolop",
+      "source": "if cmd is not None and cmd_name in getattr(cmd, \"aliases\", ()):"
+    }
+  ],
+  "before_hardening": {
+    "total": 59,
+    "killed": 55,
+    "score": 0.9322
+  },
+  "survivors_before_hardening": [
+    {
+      "file": "src/click/core.py",
+      "line": 1831,
+      "operator": "const",
+      "source": "raise ValueError(f\"Command {name!r} cannot use its own name as an alias.\")"
+    },
+    {
+      "file": "src/click/core.py",
+      "line": 1845,
+      "operator": "const",
+      "source": "f\"Alias {alias!r} of {name!r} is already used by\""
+    },
+    {
+      "file": "src/click/core.py",
+      "line": 2020,
+      "operator": "return_none",
+      "source": "return cmd_name"
+    },
+    {
+      "file": "src/click/core.py",
+      "line": 2186,
+      "operator": "boolop",
+      "source": "if cmd is not None and cmd_name in getattr(cmd, \"aliases\", ()):"
+    }
+  ]
+}

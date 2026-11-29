@@ -1,0 +1,60 @@
+{
+  "generator": "crucible 1.0.0",
+  "repo": "pallets/click",
+  "repo_url": "https://github.com/pallets/click",
+  "base_ref": "8.5.1",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "license": "BSD-3-Clause",
+  "tasks": [
+    {
+      "id": "click-args-files",
+      "title": "Argument files (@file expansion)",
+      "axis": "argv pre-processing",
+      "difficulty": "medium",
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "fail_to_pass": 23,
+      "pass_to_pass": 2435,
+      "mutation_score": 1.0
+    },
+    {
+      "id": "click-option-constraints",
+      "title": "Declarative conflicts_with / requires option constraints",
+      "axis": "cross-parameter rules",
+      "difficulty": "medium",
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "fail_to_pass": 21,
+      "pass_to_pass": 2434,
+      "mutation_score": 0.9286
+    },
+    {
+      "id": "click-duration-type",
+      "title": "click.Duration parameter type",
+      "axis": "value conversion",
+      "difficulty": "hard",
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "fail_to_pass": 42,
+      "pass_to_pass": 2434,
+      "mutation_score": 0.975
+    },
+    {
+      "id": "click-command-aliases",
+      "title": "Native command aliases for groups",
+      "axis": "command resolution",
+      "difficulty": "medium",
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "fail_to_pass": 26,
+      "pass_to_pass": 2434,
+      "mutation_score": 0.9322
+    },
+    {
+      "id": "click-option-help-groups",
+      "title": "Group options under custom headings in --help",
+      "axis": "help rendering",
+      "difficulty": "easy",
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "fail_to_pass": 15,
+      "pass_to_pass": 2434,
+      "mutation_score": 1.0
+    }
+  ]
+}

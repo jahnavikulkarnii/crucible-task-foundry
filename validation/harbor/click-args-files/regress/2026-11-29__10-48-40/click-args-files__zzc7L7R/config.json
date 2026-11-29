@@ -1,0 +1,19 @@
+{
+    "task": {
+        "path": "/home/claude/crucible/tasks/click-args-files"
+    },
+    "trial_name": "click-args-files__zzc7L7R",
+    "trials_dir": "/home/claude/crucible/validation/harbor/click-args-files/regress/2026-11-29__10-48-40",
+    "agent": {
+        "name": "crucible.agents:SaboteurAgent",
+        "kwargs": {
+            "strategy": "regress",
+            "patch_file": "/home/claude/crucible/tasks/click-args-files/solution/args-files.patch"
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "52e3671d-6170-449a-9d67-dbaefa5c0bbf"
+}

@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/home/claude/crucible/tasks/click-option-constraints"
+    },
+    "trial_name": "click-option-constraints__7chLj2S",
+    "trials_dir": "/home/claude/crucible/validation/harbor/click-option-constraints/oracle/2026-11-29__10-53-06",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "85e73185-3a0e-4bc9-9007-13a3c1359e7c"
+}

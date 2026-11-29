@@ -1,0 +1,7 @@
+.crucible_cache/
+__pycache__/
+*.egg-info/
+.venv/
+runs/
+work/
+.env

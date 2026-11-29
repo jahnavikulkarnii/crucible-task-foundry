@@ -1,0 +1,41 @@
+{
+    "schema_version": 2,
+    "task": {
+        "name": "click-args-files",
+        "type": "local",
+        "digest": "sha256:6c12a41bb72bf0432fb25b981762907cf8a7613754e60142d8d7da356fb08f04",
+        "path": "/home/claude/crucible/tasks/click-args-files"
+    },
+    "install_only": false,
+    "timeout_multiplier": 1.0,
+    "agent": {
+        "name": "crucible.agents:SaboteurAgent",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {
+            "strategy": "partial",
+            "patch_file": "/home/claude/crucible/tasks/click-args-files/solution/args-files.patch",
+            "break_at": "src/click/core.py:2907"
+        },
+        "mcp_servers": []
+    },
+    "bridge_inputs": {},
+    "skills": [],
+    "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": false,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+    },
+    "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+    }
+}

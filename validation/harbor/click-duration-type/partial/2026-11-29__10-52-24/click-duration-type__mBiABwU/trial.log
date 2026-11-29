@@ -1,0 +1,6 @@
+Skipping image OS validation for hb__0777a67b5ce4fd4828f171f10db7d7ee: docker inspect returned 1
+saboteur$ echo ZGlmZiAtLWdpdCBhL3NyYy9jbGljay9fX2luaXRfXy5weSBiL3NyYy9jbGljay9fX2luaXRfXy5weQppbmRleCBhMzRhYjAyLi42MWY4YzQyIDEwMDY -> 0
+saboteur$ git apply /tmp/ref.patch -> 0
+saboteur$ echo CmltcG9ydCBhc3QsIHN5cwpwYXRoLCBkZWZfbGluZSA9IHN5cy5hcmd2WzFdLCBpbnQoc3lzLmFyZ3ZbMl0pCnNyYyA9IG9wZW4ocGF0aCkucmVhZCg -> 0
+saboteur$ python /tmp/brk.py src/click/types.py 661 -> 0
+Collecting main service artifacts

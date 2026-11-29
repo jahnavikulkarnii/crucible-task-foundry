@@ -1,0 +1,19 @@
+{
+    "task": {
+        "path": "/home/claude/crucible/tasks/click-option-constraints"
+    },
+    "trial_name": "click-option-constraints__PTnrPNG",
+    "trials_dir": "/home/claude/crucible/validation/harbor/click-option-constraints/regress/2026-11-29__10-53-49",
+    "agent": {
+        "name": "crucible.agents:SaboteurAgent",
+        "kwargs": {
+            "strategy": "regress",
+            "patch_file": "/home/claude/crucible/tasks/click-option-constraints/solution/option-constraints.patch"
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "d76b297f-dcc3-4f0a-b590-674c9cfec03e"
+}

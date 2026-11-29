@@ -1,0 +1,21 @@
+{
+    "jobs_dir": "/home/claude/crucible/validation/harbor/click-option-constraints/regress",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "crucible.agents:SaboteurAgent",
+            "kwargs": {
+                "strategy": "regress",
+                "patch_file": "/home/claude/crucible/tasks/click-option-constraints/solution/option-constraints.patch"
+            }
+        }
+    ],
+    "tasks": [
+        {
+            "path": "/home/claude/crucible/tasks/click-option-constraints"
+        }
+    ]
+}

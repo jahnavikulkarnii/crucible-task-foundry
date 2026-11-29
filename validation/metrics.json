@@ -1,0 +1,8 @@
+{
+  "tasks_accepted": 5,
+  "total_fail_to_pass": 127,
+  "mean_mutation_score": 0.9672,
+  "harbor_cells_ok": 23,
+  "harbor_cells": 23,
+  "pipeline_seconds": 577.8
+}

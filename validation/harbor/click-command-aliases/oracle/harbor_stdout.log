@@ -1,0 +1,26 @@
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:18 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 18s
+Results written to 
+/home/claude/crucible/validation/harbor/click-command-aliases/oracle/2026-11-29_
+_10-49-46/result.json
+Inspect results by running `harbor view 
+/home/claude/crucible/validation/harbor/click-command-aliases/oracle`
+Share results by running `harbor upload 
+/home/claude/crucible/validation/harbor/click-command-aliases/oracle/2026-11-29_
+_10-49-46`
+
+

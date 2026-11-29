@@ -1,0 +1,135 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..8f67b1e 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -360,6 +360,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        args_file_prefix: str | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -470,6 +471,18 @@ class Context:
+         #: options, choices, commands etc.
+         self.token_normalize_func = token_normalize_func
+ 
++        if args_file_prefix is None and parent is not None:
++            args_file_prefix = parent.args_file_prefix
++
++        if args_file_prefix is not None and (
++            not isinstance(args_file_prefix, str) or not args_file_prefix
++        ):
++            raise ValueError("'args_file_prefix' must be a non-empty string or None.")
++
++        #: When set, command line tokens starting with this prefix are
++        #: replaced with the arguments read from the named file.
++        self.args_file_prefix: str | None = args_file_prefix
++
+         #: Indicates if resilient parsing is enabled.  In that case Click
+         #: will do its best to not cause any failures and default values
+         #: will be ignored. Useful for completion.
+@@ -1360,6 +1373,9 @@ class Command:
+ 
+         ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
+ 
++        if parent is None and ctx.args_file_prefix is not None:
++            args = _expand_args_files(ctx, list(args), ctx.args_file_prefix)
++
+         with ctx.scope(cleanup=False):
+             self.parse_args(ctx, args)
+         return ctx
+@@ -2888,6 +2904,93 @@ class Parameter(ABC):
+         return self.type.shell_complete(ctx, self, incomplete)
+ 
+ 
++def _expand_args_files(
++    ctx: Context, args: list[str], prefix: str, _seen: tuple[str, ...] = ()
++) -> list[str]:
++    """Replace ``<prefix><path>`` tokens with the arguments stored in ``path``.
++
++    Each non-blank line of the file that does not start with ``#`` is split
++    with :func:`shlex.split`. Tokens read from a file are expanded again, and
++    recursion back into a file that is already being expanded is an error.
++    A doubled prefix escapes a literal token, and nothing after ``--`` is
++    expanded.
++    """
++    import shlex
++
++    result: list[str] = []
++    passthrough = False
++
++    for arg in args:
++        if passthrough or not isinstance(arg, str):
++            result.append(arg)
++            continue
++
++        if arg == "--":
++            passthrough = True
++            result.append(arg)
++            continue
++
++        if arg.startswith(prefix * 2):
++            result.append(arg[len(prefix) :])
++            continue
++
++        if not arg.startswith(prefix) or len(arg) == len(prefix):
++            result.append(arg)
++            continue
++
++        path = arg[len(prefix) :]
++        real = os.path.realpath(path)
++
++        if real in _seen:
++            if ctx.resilient_parsing:
++                result.append(arg)
++                continue
++
++            raise UsageError(
++                _("Recursive argument file {path!r}.").format(path=path), ctx
++            )
++
++        try:
++            with open(path, encoding="utf-8") as f:
++                content = f.read()
++        except OSError as e:
++            if ctx.resilient_parsing:
++                result.append(arg)
++                continue
++
++            raise UsageError(
++                _("Could not read argument file {path!r}: {reason}").format(
++                    path=path, reason=e.strerror or e
++                ),
++                ctx,
++            ) from None
++
++        tokens: list[str] = []
++
++        for line in content.splitlines():
++            stripped = line.strip()
++
++            if not stripped or stripped.startswith("#"):
++                continue
++
++            try:
++                tokens.extend(shlex.split(stripped))
++            except ValueError as e:
++                if ctx.resilient_parsing:
++                    continue
++
++                raise UsageError(
++                    _("Invalid argument file {path!r}: {reason}").format(
++                        path=path, reason=e
++                    ),
++                    ctx,
++                ) from None
++
++        result.extend(_expand_args_files(ctx, tokens, prefix, (*_seen, real)))
++
++    return result
++
++
+ class Option(Parameter):
+     """Options are usually optional values on the command line and
+     have some extra features that arguments don't have.

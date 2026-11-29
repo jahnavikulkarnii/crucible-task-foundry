@@ -1,0 +1,21 @@
+{
+    "jobs_dir": "/home/claude/crucible/validation/harbor/click-duration-type/regress",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "crucible.agents:SaboteurAgent",
+            "kwargs": {
+                "strategy": "regress",
+                "patch_file": "/home/claude/crucible/tasks/click-duration-type/solution/duration-type.patch"
+            }
+        }
+    ],
+    "tasks": [
+        {
+            "path": "/home/claude/crucible/tasks/click-duration-type"
+        }
+    ]
+}

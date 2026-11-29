@@ -1,0 +1,123 @@
+{
+    "id": "89080594-0d97-4966-8a11-e5088028f208",
+    "task_name": "click-duration-type",
+    "trial_name": "click-duration-type__UYcfUki",
+    "trial_uri": "file:///home/claude/crucible/validation/harbor/click-duration-type/regress/2026-11-29__10-51-59/click-duration-type__UYcfUki",
+    "task_id": {
+        "path": "/home/claude/crucible/tasks/click-duration-type"
+    },
+    "source": null,
+    "task_checksum": "6bccf99443efc079f3c175a5b98247d0246df60411f13c8bfdb2aac069526e0e",
+    "config": {
+        "task": {
+            "path": "/home/claude/crucible/tasks/click-duration-type",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "click-duration-type__UYcfUki",
+        "trials_dir": "/home/claude/crucible/validation/harbor/click-duration-type/regress/2026-11-29__10-51-59",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "crucible.agents:SaboteurAgent",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "strategy": "regress",
+                "patch_file": "/home/claude/crucible/tasks/click-duration-type/solution/duration-type.patch"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": false,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "5f8eb4af-e8a9-45a6-bb1f-3fd62b8f31f1",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "crucible-saboteur",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-29T05:21:59.299759Z",
+    "finished_at": "2026-11-29T05:22:20.972038Z",
+    "environment_setup": {
+        "started_at": "2026-11-29T05:21:59.332788Z",
+        "finished_at": "2026-11-29T05:22:00.880137Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-29T05:22:00.880196Z",
+        "finished_at": "2026-11-29T05:22:00.880259Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-29T05:22:00.880339Z",
+        "finished_at": "2026-11-29T05:22:01.274979Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-29T05:22:01.532734Z",
+        "finished_at": "2026-11-29T05:22:10.645251Z"
+    },
+    "step_results": null
+}

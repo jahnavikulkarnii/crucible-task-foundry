@@ -1,0 +1,8 @@
+{
+  "file": "src/click/core.py",
+  "line": 1415,
+  "function": "hint",
+  "f2p_passed": 12,
+  "f2p_total": 21,
+  "expected_reward": 0.571429
+}

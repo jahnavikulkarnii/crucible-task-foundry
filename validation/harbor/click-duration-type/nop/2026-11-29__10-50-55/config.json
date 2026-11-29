@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "/home/claude/crucible/validation/harbor/click-duration-type/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "/home/claude/crucible/tasks/click-duration-type"
+        }
+    ]
+}

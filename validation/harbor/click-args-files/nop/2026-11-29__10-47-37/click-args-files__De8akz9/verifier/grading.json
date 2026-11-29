@@ -1,0 +1,38 @@
+{
+  "status": "ok",
+  "reward": 0.0,
+  "fail_to_pass": {
+    "total": 23,
+    "passed": 0,
+    "failed": [
+      "tests/test_crucible_args_files.py::test_absolute_path",
+      "tests/test_crucible_args_files.py::test_bad_quoting_is_usage_error",
+      "tests/test_crucible_args_files.py::test_bare_prefix_passes_through",
+      "tests/test_crucible_args_files.py::test_basic_expansion",
+      "tests/test_crucible_args_files.py::test_comments_blank_lines_and_quoting",
+      "tests/test_crucible_args_files.py::test_context_attribute_and_validation",
+      "tests/test_crucible_args_files.py::test_custom_prefix",
+      "tests/test_crucible_args_files.py::test_double_dash_token_is_preserved",
+      "tests/test_crucible_args_files.py::test_double_prefix_escapes",
+      "tests/test_crucible_args_files.py::test_expansion_position_preserved",
+      "tests/test_crucible_args_files.py::test_expansion_reaches_subcommands",
+      "tests/test_crucible_args_files.py::test_later_command_line_values_override",
+      "tests/test_crucible_args_files.py::test_main_keyword_enables_expansion",
+      "tests/test_crucible_args_files.py::test_missing_file_is_usage_error",
+      "tests/test_crucible_args_files.py::test_missing_file_reason_is_os_error_text",
+      "tests/test_crucible_args_files.py::test_nested_files",
+      "tests/test_crucible_args_files.py::test_no_expansion_after_double_dash",
+      "tests/test_crucible_args_files.py::test_recursive_file_is_error",
+      "tests/test_crucible_args_files.py::test_resilient_parsing_ignores_missing_file",
+      "tests/test_crucible_args_files.py::test_resilient_parsing_keeps_recursive_token",
+      "tests/test_crucible_args_files.py::test_same_file_twice_is_allowed",
+      "tests/test_crucible_args_files.py::test_self_including_file_is_error",
+      "tests/test_crucible_args_files.py::test_tokens_are_not_expanded_twice"
+    ]
+  },
+  "pass_to_pass": {
+    "total": 2435,
+    "failed": [],
+    "n_failed": 0
+  }
+}

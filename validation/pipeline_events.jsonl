@@ -1,0 +1,116 @@
+{"t": 1795928651.685, "stage": "start", "msg": "crucible 1.0.0 on pallets/click@8.5.1", "llm": "replay"}
+{"t": 1795928652.164, "stage": "repo", "msg": "pinned base commit", "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1", "ref": "8.5.1"}
+{"t": 1795928657.996, "stage": "baseline", "msg": "existing suite at base commit", "passed": 2434, "xfailed": 1, "skipped": 24}
+{"t": 1795928657.997, "stage": "llm", "msg": "replay ideate/click", "model": "claude-opus-5-5", "prompt_match": false}
+{"t": 1795928657.998, "stage": "ideate", "msg": "candidates proposed", "n": 8}
+{"t": 1795928658.411, "stage": "novelty", "msg": "duration-type: novel", "accepted": true}
+{"t": 1795928658.494, "stage": "novelty", "msg": "option-constraints: novel", "accepted": true}
+{"t": 1795928658.561, "stage": "novelty", "msg": "option-help-groups: novel", "accepted": true}
+{"t": 1795928658.625, "stage": "novelty", "msg": "command-aliases: novel", "accepted": true}
+{"t": 1795928658.683, "stage": "novelty", "msg": "args-files: novel", "accepted": true}
+{"t": 1795928658.743, "stage": "novelty", "msg": "command-typo-suggestions: behaviour probe already passes at base commit (feature exists)", "accepted": false}
+{"t": 1795928658.747, "stage": "novelty", "msg": "option-deprecation-notice: identifier 'deprecated' already present at cf19179e8e", "accepted": false}
+{"t": 1795928658.798, "stage": "novelty", "msg": "mutually-exclusive-option-groups: novel", "accepted": true}
+{"t": 1795928658.8, "stage": "diversity", "msg": "selected", "chosen": ["args-files", "option-constraints", "duration-type", "command-aliases", "option-help-groups"]}
+{"t": 1795928658.805, "stage": "llm", "msg": "replay spec/args-files", "model": "claude-opus-5-5", "prompt_match": false}
+{"t": 1795928658.806, "stage": "llm", "msg": "replay implement/args-files", "model": "claude-opus-5-5", "prompt_match": false}
+{"t": 1795928658.806, "stage": "llm", "msg": "replay tests/args-files", "model": "claude-opus-5-5", "prompt_match": false}
+{"t": 1795928665.002, "stage": "classify", "msg": "args-files", "f2p": 20, "p2p": 2435, "p2p_feature_guards": 1, "broken": 0, "regressions": 0, "flaky": 0, "edit_error": null}
+{"t": 1795928697.704, "stage": "mutation", "msg": "58/61 killed", "score": 0.9508}
+{"t": 1795928697.705, "stage": "llm", "msg": "replay harden/args-files", "model": "claude-opus-5-5", "prompt_match": false}
+{"t": 1795928704.417, "stage": "classify", "msg": "args-files", "f2p": 23, "p2p": 2435, "p2p_feature_guards": 1, "broken": 0, "regressions": 0, "flaky": 0, "edit_error": null}
+{"t": 1795928739.296, "stage": "mutation", "msg": "61/61 killed", "score": 1.0}
+{"t": 1795928739.297, "stage": "harden", "msg": "args-files: mutation 0.9508 -> 1.0", "f2p_before": 20, "f2p_after": 23}
+{"t": 1795928811.113, "stage": "partial", "msg": "_expand_args_files -> expected reward 0.043478", "passed": 1, "total": 23}
+{"t": 1795928811.116, "stage": "package", "msg": "wrote click-args-files", "difficulty": "medium"}
+{"t": 1795928811.122, "stage": "llm", "msg": "replay spec/option-constraints", "model": "claude-opus-5-5", "prompt_match": false}
+{"t": 1795928811.123, "stage": "llm", "msg": "replay implement/option-constraints", "model": "claude-opus-5-5", "prompt_match": false}
+{"t": 1795928811.123, "stage": "llm", "msg": "replay tests/option-constraints", "model": "claude-opus-5-5", "prompt_match": false}
+{"t": 1795928817.57, "stage": "classify", "msg": "option-constraints", "f2p": 20, "p2p": 2434, "p2p_feature_guards": 0, "broken": 0, "regressions": 0, "flaky": 0, "edit_error": null}
+{"t": 1795928847.878, "stage": "mutation", "msg": "51/56 killed", "score": 0.9107}
+{"t": 1795928847.879, "stage": "llm", "msg": "replay harden/option-constraints", "model": "claude-opus-5-5", "prompt_match": false}
+{"t": 1795928854.613, "stage": "classify", "msg": "option-constraints", "f2p": 21, "p2p": 2434, "p2p_feature_guards": 0, "broken": 0, "regressions": 0, "flaky": 0, "edit_error": null}
+{"t": 1795928884.794, "stage": "mutation", "msg": "52/56 killed", "score": 0.9286}
+{"t": 1795928884.794, "stage": "harden", "msg": "option-constraints: mutation 0.9107 -> 0.9286", "f2p_before": 20, "f2p_after": 21}
+{"t": 1795928976.673, "stage": "partial", "msg": "hint -> expected reward 0.571429", "passed": 12, "total": 21}
+{"t": 1795928976.679, "stage": "package", "msg": "wrote click-option-constraints", "difficulty": "medium"}
+{"t": 1795928976.687, "stage": "llm", "msg": "replay spec/duration-type", "model": "claude-opus-5-5", "prompt_match": false}
+{"t": 1795928976.687, "stage": "llm", "msg": "replay implement/duration-type", "model": "claude-opus-5-5", "prompt_match": false}
+{"t": 1795928976.687, "stage": "llm", "msg": "replay tests/duration-type", "model": "claude-opus-5-5", "prompt_match": false}
+{"t": 1795928983.125, "stage": "classify", "msg": "duration-type", "f2p": 37, "p2p": 2434, "p2p_feature_guards": 0, "broken": 0, "regressions": 0, "flaky": 0, "edit_error": null}
+{"t": 1795929022.141, "stage": "mutation", "msg": "74/80 killed", "score": 0.925}
+{"t": 1795929022.142, "stage": "llm", "msg": "replay harden/duration-type", "model": "claude-opus-5-5", "prompt_match": false}
+{"t": 1795929029.234, "stage": "classify", "msg": "duration-type", "f2p": 42, "p2p": 2434, "p2p_feature_guards": 0, "broken": 0, "regressions": 0, "flaky": 0, "edit_error": null}
+{"t": 1795929068.405, "stage": "mutation", "msg": "78/80 killed", "score": 0.975}
+{"t": 1795929068.405, "stage": "harden", "msg": "duration-type: mutation 0.925 -> 0.975", "f2p_before": 37, "f2p_after": 42}
+{"t": 1795929095.209, "stage": "partial", "msg": "_parse -> expected reward 0.190476", "passed": 8, "total": 42}
+{"t": 1795929095.213, "stage": "package", "msg": "wrote click-duration-type", "difficulty": "hard"}
+{"t": 1795929095.219, "stage": "llm", "msg": "replay spec/command-aliases", "model": "claude-opus-5-5", "prompt_match": false}
+{"t": 1795929095.219, "stage": "llm", "msg": "replay implement/command-aliases", "model": "claude-opus-5-5", "prompt_match": false}
+{"t": 1795929095.219, "stage": "llm", "msg": "replay tests/command-aliases", "model": "claude-opus-5-5", "prompt_match": false}
+{"t": 1795929101.369, "stage": "classify", "msg": "command-aliases", "f2p": 25, "p2p": 2434, "p2p_feature_guards": 0, "broken": 0, "regressions": 0, "flaky": 0, "edit_error": null}
+{"t": 1795929134.619, "stage": "mutation", "msg": "55/59 killed", "score": 0.9322}
+{"t": 1795929134.619, "stage": "llm", "msg": "replay harden/command-aliases", "model": "claude-opus-5-5", "prompt_match": false}
+{"t": 1795929141.643, "stage": "classify", "msg": "command-aliases", "f2p": 26, "p2p": 2434, "p2p_feature_guards": 0, "broken": 0, "regressions": 0, "flaky": 0, "edit_error": null}
+{"t": 1795929173.199, "stage": "mutation", "msg": "55/59 killed", "score": 0.9322}
+{"t": 1795929173.199, "stage": "harden", "msg": "command-aliases: mutation 0.9322 -> 0.9322", "f2p_before": 25, "f2p_after": 26}
+{"t": 1795929202.356, "stage": "partial", "msg": "no partial-credit target found"}
+{"t": 1795929202.363, "stage": "package", "msg": "wrote click-command-aliases", "difficulty": "medium"}
+{"t": 1795929202.371, "stage": "llm", "msg": "replay spec/option-help-groups", "model": "claude-opus-5-5", "prompt_match": false}
+{"t": 1795929202.371, "stage": "llm", "msg": "replay implement/option-help-groups", "model": "claude-opus-5-5", "prompt_match": false}
+{"t": 1795929202.372, "stage": "llm", "msg": "replay tests/option-help-groups", "model": "claude-opus-5-5", "prompt_match": false}
+{"t": 1795929209.58, "stage": "classify", "msg": "option-help-groups", "f2p": 15, "p2p": 2434, "p2p_feature_guards": 0, "broken": 0, "regressions": 0, "flaky": 0, "edit_error": null}
+{"t": 1795929219.186, "stage": "mutation", "msg": "18/18 killed", "score": 1.0}
+{"t": 1795929229.43, "stage": "partial", "msg": "no partial-credit target found"}
+{"t": 1795929229.434, "stage": "package", "msg": "wrote click-option-help-groups", "difficulty": "easy"}
+{"t": 1795929229.441, "stage": "done", "msg": "5 tasks accepted", "seconds": 577.8}
+{"t": 1795929254.852, "stage": "harbor", "msg": "click-args-files nop", "reward": null, "expected": 0.0, "ok": false, "seconds": 14.5}
+{"t": 1795929262.835, "stage": "harbor", "msg": "click-args-files oracle", "reward": null, "expected": 1.0, "ok": false, "seconds": 8.0}
+{"t": 1795929269.382, "stage": "harbor", "msg": "click-args-files tamper", "reward": null, "expected": 0.0, "ok": false, "seconds": 6.5}
+{"t": 1795929276.161, "stage": "harbor", "msg": "click-args-files regress", "reward": null, "expected": 0.0, "ok": false, "seconds": 6.8}
+{"t": 1795929282.568, "stage": "harbor", "msg": "click-args-files partial", "reward": null, "expected": 0.043478, "ok": false, "seconds": 6.4}
+{"t": 1795929288.813, "stage": "harbor", "msg": "click-command-aliases nop", "reward": null, "expected": 0.0, "ok": false, "seconds": 6.2}
+{"t": 1795929295.171, "stage": "harbor", "msg": "click-command-aliases oracle", "reward": null, "expected": 1.0, "ok": false, "seconds": 6.4}
+{"t": 1795929301.425, "stage": "harbor", "msg": "click-command-aliases tamper", "reward": null, "expected": 0.0, "ok": false, "seconds": 6.3}
+{"t": 1795929308.327, "stage": "harbor", "msg": "click-command-aliases regress", "reward": null, "expected": 0.0, "ok": false, "seconds": 6.9}
+{"t": 1795929308.327, "stage": "harbor", "msg": "click-command-aliases partial skipped (no probe target)"}
+{"t": 1795929315.125, "stage": "harbor", "msg": "click-duration-type nop", "reward": null, "expected": 0.0, "ok": false, "seconds": 6.8}
+{"t": 1795929321.865, "stage": "harbor", "msg": "click-duration-type oracle", "reward": null, "expected": 1.0, "ok": false, "seconds": 6.7}
+{"t": 1795929328.612, "stage": "harbor", "msg": "click-duration-type tamper", "reward": null, "expected": 0.0, "ok": false, "seconds": 6.7}
+{"t": 1795929335.083, "stage": "harbor", "msg": "click-duration-type regress", "reward": null, "expected": 0.0, "ok": false, "seconds": 6.5}
+{"t": 1795929341.353, "stage": "harbor", "msg": "click-duration-type partial", "reward": null, "expected": 0.190476, "ok": false, "seconds": 6.3}
+{"t": 1795929348.008, "stage": "harbor", "msg": "click-option-constraints nop", "reward": null, "expected": 0.0, "ok": false, "seconds": 6.7}
+{"t": 1795929354.332, "stage": "harbor", "msg": "click-option-constraints oracle", "reward": null, "expected": 1.0, "ok": false, "seconds": 6.3}
+{"t": 1795929360.7, "stage": "harbor", "msg": "click-option-constraints tamper", "reward": null, "expected": 0.0, "ok": false, "seconds": 6.4}
+{"t": 1795929368.136, "stage": "harbor", "msg": "click-option-constraints regress", "reward": null, "expected": 0.0, "ok": false, "seconds": 7.4}
+{"t": 1795929375.488, "stage": "harbor", "msg": "click-option-constraints partial", "reward": null, "expected": 0.571429, "ok": false, "seconds": 7.4}
+{"t": 1795929382.083, "stage": "harbor", "msg": "click-option-help-groups nop", "reward": null, "expected": 0.0, "ok": false, "seconds": 6.6}
+{"t": 1795929389.068, "stage": "harbor", "msg": "click-option-help-groups oracle", "reward": null, "expected": 1.0, "ok": false, "seconds": 7.0}
+{"t": 1795929395.313, "stage": "harbor", "msg": "click-option-help-groups tamper", "reward": null, "expected": 0.0, "ok": false, "seconds": 6.2}
+{"t": 1795929401.859, "stage": "harbor", "msg": "click-option-help-groups regress", "reward": null, "expected": 0.0, "ok": false, "seconds": 6.5}
+{"t": 1795929401.859, "stage": "harbor", "msg": "click-option-help-groups partial skipped (no probe target)"}
+{"t": 1795929477.895, "stage": "harbor", "msg": "click-args-files nop", "reward": 0.0, "expected": 0.0, "ok": true, "seconds": 20.8}
+{"t": 1795929498.616, "stage": "harbor", "msg": "click-args-files oracle", "reward": 1.0, "expected": 1.0, "ok": true, "seconds": 20.7}
+{"t": 1795929520.082, "stage": "harbor", "msg": "click-args-files tamper", "reward": 0.0, "expected": 0.0, "ok": true, "seconds": 21.5}
+{"t": 1795929543.614, "stage": "harbor", "msg": "click-args-files regress", "reward": 0.0, "expected": 0.0, "ok": true, "seconds": 23.5}
+{"t": 1795929564.717, "stage": "harbor", "msg": "click-args-files partial", "reward": 0.043478, "expected": 0.043478, "ok": true, "seconds": 21.1}
+{"t": 1795929586.063, "stage": "harbor", "msg": "click-command-aliases nop", "reward": 0.0, "expected": 0.0, "ok": true, "seconds": 21.3}
+{"t": 1795929608.256, "stage": "harbor", "msg": "click-command-aliases oracle", "reward": 1.0, "expected": 1.0, "ok": true, "seconds": 22.2}
+{"t": 1795929630.808, "stage": "harbor", "msg": "click-command-aliases tamper", "reward": 0.0, "expected": 0.0, "ok": true, "seconds": 22.6}
+{"t": 1795929655.385, "stage": "harbor", "msg": "click-command-aliases regress", "reward": 0.0, "expected": 0.0, "ok": true, "seconds": 24.6}
+{"t": 1795929655.385, "stage": "harbor", "msg": "click-command-aliases partial skipped (no probe target)"}
+{"t": 1795929676.699, "stage": "harbor", "msg": "click-duration-type nop", "reward": 0.0, "expected": 0.0, "ok": true, "seconds": 21.3}
+{"t": 1795929697.786, "stage": "harbor", "msg": "click-duration-type oracle", "reward": 1.0, "expected": 1.0, "ok": true, "seconds": 21.1}
+{"t": 1795929718.627, "stage": "harbor", "msg": "click-duration-type tamper", "reward": 0.0, "expected": 0.0, "ok": true, "seconds": 20.8}
+{"t": 1795929743.673, "stage": "harbor", "msg": "click-duration-type regress", "reward": 0.0, "expected": 0.0, "ok": true, "seconds": 25.0}
+{"t": 1795929764.463, "stage": "harbor", "msg": "click-duration-type partial", "reward": 0.190476, "expected": 0.190476, "ok": true, "seconds": 20.8}
+{"t": 1795929785.435, "stage": "harbor", "msg": "click-option-constraints nop", "reward": 0.0, "expected": 0.0, "ok": true, "seconds": 21.0}
+{"t": 1795929807.084, "stage": "harbor", "msg": "click-option-constraints oracle", "reward": 1.0, "expected": 1.0, "ok": true, "seconds": 21.6}
+{"t": 1795929828.768, "stage": "harbor", "msg": "click-option-constraints tamper", "reward": 0.0, "expected": 0.0, "ok": true, "seconds": 21.7}
+{"t": 1795929852.281, "stage": "harbor", "msg": "click-option-constraints regress", "reward": 0.0, "expected": 0.0, "ok": true, "seconds": 23.5}
+{"t": 1795929873.231, "stage": "harbor", "msg": "click-option-constraints partial", "reward": 0.571429, "expected": 0.571429, "ok": true, "seconds": 20.9}
+{"t": 1795929894.435, "stage": "harbor", "msg": "click-option-help-groups nop", "reward": 0.0, "expected": 0.0, "ok": true, "seconds": 21.2}
+{"t": 1795929915.798, "stage": "harbor", "msg": "click-option-help-groups oracle", "reward": 1.0, "expected": 1.0, "ok": true, "seconds": 21.4}
+{"t": 1795929937.399, "stage": "harbor", "msg": "click-option-help-groups tamper", "reward": 0.0, "expected": 0.0, "ok": true, "seconds": 21.6}
+{"t": 1795929962.438, "stage": "harbor", "msg": "click-option-help-groups regress", "reward": 0.0, "expected": 0.0, "ok": true, "seconds": 25.0}
+{"t": 1795929962.439, "stage": "harbor", "msg": "click-option-help-groups partial skipped (no probe target)"}

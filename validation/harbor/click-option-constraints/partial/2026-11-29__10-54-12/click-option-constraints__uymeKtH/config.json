@@ -1,0 +1,20 @@
+{
+    "task": {
+        "path": "/home/claude/crucible/tasks/click-option-constraints"
+    },
+    "trial_name": "click-option-constraints__uymeKtH",
+    "trials_dir": "/home/claude/crucible/validation/harbor/click-option-constraints/partial/2026-11-29__10-54-12",
+    "agent": {
+        "name": "crucible.agents:SaboteurAgent",
+        "kwargs": {
+            "strategy": "partial",
+            "patch_file": "/home/claude/crucible/tasks/click-option-constraints/solution/option-constraints.patch",
+            "break_at": "src/click/core.py:1415"
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "d5698e87-8f4e-43bc-93ac-0e8a070a1f8f"
+}

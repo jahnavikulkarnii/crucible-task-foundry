@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "/home/claude/crucible/validation/harbor/click-command-aliases/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/home/claude/crucible/tasks/click-command-aliases"
+        }
+    ]
+}

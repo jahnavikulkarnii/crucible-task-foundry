@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/home/claude/crucible/tasks/click-option-help-groups"
+    },
+    "trial_name": "click-option-help-groups__HkcruJR",
+    "trials_dir": "/home/claude/crucible/validation/harbor/click-option-help-groups/nop/2026-11-29__10-54-33",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "d649a2e1-e5b7-48cf-872b-47dfe4f1fb79"
+}

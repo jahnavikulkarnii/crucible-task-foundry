@@ -1,0 +1,19 @@
+{
+    "task": {
+        "path": "/home/claude/crucible/tasks/click-duration-type"
+    },
+    "trial_name": "click-duration-type__UYcfUki",
+    "trials_dir": "/home/claude/crucible/validation/harbor/click-duration-type/regress/2026-11-29__10-51-59",
+    "agent": {
+        "name": "crucible.agents:SaboteurAgent",
+        "kwargs": {
+            "strategy": "regress",
+            "patch_file": "/home/claude/crucible/tasks/click-duration-type/solution/duration-type.patch"
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "5f8eb4af-e8a9-45a6-bb1f-3fd62b8f31f1"
+}

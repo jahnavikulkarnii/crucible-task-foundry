@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "reward": 0.0,
+  "fail_to_pass": {
+    "total": 26,
+    "passed": 0,
+    "failed": [
+      "tests/test_crucible_command_aliases.py::test_alias_colliding_with_existing_alias_rejected",
+      "tests/test_crucible_command_aliases.py::test_alias_colliding_with_existing_command_rejected",
+      "tests/test_crucible_command_aliases.py::test_alias_equal_to_own_name_rejected",
+      "tests/test_crucible_command_aliases.py::test_alias_invokes_command[l]",
+      "tests/test_crucible_command_aliases.py::test_alias_invokes_command[ls]",
+      "tests/test_crucible_command_aliases.py::test_alias_resolves_to_canonical_info_name",
+      "tests/test_crucible_command_aliases.py::test_alias_with_arguments",
+      "tests/test_crucible_command_aliases.py::test_aliases_attribute_defaults_and_normalisation",
+      "tests/test_crucible_command_aliases.py::test_aliases_from_group_constructor",
+      "tests/test_crucible_command_aliases.py::test_aliases_in_chained_group",
+      "tests/test_crucible_command_aliases.py::test_aliases_in_command_collection",
+      "tests/test_crucible_command_aliases.py::test_aliases_not_listed_as_separate_commands",
+      "tests/test_crucible_command_aliases.py::test_aliases_string_rejected",
+      "tests/test_crucible_command_aliases.py::test_canonical_name_still_works",
+      "tests/test_crucible_command_aliases.py::test_command_name_colliding_with_existing_alias_rejected",
+      "tests/test_crucible_command_aliases.py::test_get_command_resolves_alias",
+      "tests/test_crucible_command_aliases.py::test_group_help_lists_aliases",
+      "tests/test_crucible_command_aliases.py::test_hidden_command_alias_still_resolves",
+      "tests/test_crucible_command_aliases.py::test_invalid_aliases_rejected[aliases0]",
+      "tests/test_crucible_command_aliases.py::test_invalid_aliases_rejected[aliases1]",
+      "tests/test_crucible_command_aliases.py::test_invalid_aliases_rejected[aliases2]",
+      "tests/test_crucible_command_aliases.py::test_invoked_subcommand_is_canonical",
+      "tests/test_crucible_command_aliases.py::test_non_string_alias_rejected",
+      "tests/test_crucible_command_aliases.py::test_reregistering_same_name_still_allowed",
+      "tests/test_crucible_command_aliases.py::test_subcommand_help_uses_canonical_name",
+      "tests/test_crucible_command_aliases.py::test_unknown_command_suggests_alias"
+    ]
+  },
+  "pass_to_pass": {
+    "total": 2434,
+    "failed": [],
+    "n_failed": 0
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "total": 61,
+  "killed": 61,
+  "score": 1.0,
+  "survivors": [],
+  "before_hardening": {
+    "total": 61,
+    "killed": 58,
+    "score": 0.9508
+  },
+  "survivors_before_hardening": [
+    {
+      "file": "src/click/core.py",
+      "line": 2930,
+      "operator": "delete_stmt",
+      "source": "result.append(arg)"
+    },
+    {
+      "file": "src/click/core.py",
+      "line": 2946,
+      "operator": "delete_stmt",
+      "source": "result.append(arg)"
+    },
+    {
+      "file": "src/click/core.py",
+      "line": 2963,
+      "operator": "boolop",
+      "source": "path=path, reason=e.strerror or e"
+    }
+  ]
+}

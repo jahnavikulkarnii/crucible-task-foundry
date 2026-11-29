@@ -1,0 +1,23 @@
+[
+  "tests/test_crucible_option_constraints.py::test_attributes_normalized_to_tuples",
+  "tests/test_crucible_option_constraints.py::test_conflict_detected",
+  "tests/test_crucible_option_constraints.py::test_conflict_is_symmetric_regardless_of_order",
+  "tests/test_crucible_option_constraints.py::test_conflicts_checked_before_requires",
+  "tests/test_crucible_option_constraints.py::test_constraints_in_group_subcommand",
+  "tests/test_crucible_option_constraints.py::test_default_map_does_not_count_as_provided",
+  "tests/test_crucible_option_constraints.py::test_defaults_do_not_count_as_provided",
+  "tests/test_crucible_option_constraints.py::test_environment_counts_as_provided",
+  "tests/test_crucible_option_constraints.py::test_multiple_names_and_first_violation_reported",
+  "tests/test_crucible_option_constraints.py::test_negative_flag_counts_as_provided",
+  "tests/test_crucible_option_constraints.py::test_no_constraints_triggered",
+  "tests/test_crucible_option_constraints.py::test_non_string_names_rejected",
+  "tests/test_crucible_option_constraints.py::test_requires_an_argument",
+  "tests/test_crucible_option_constraints.py::test_requires_is_directional",
+  "tests/test_crucible_option_constraints.py::test_requires_missing",
+  "tests/test_crucible_option_constraints.py::test_requires_satisfied",
+  "tests/test_crucible_option_constraints.py::test_resilient_parsing_skips_constraints",
+  "tests/test_crucible_option_constraints.py::test_same_name_in_both_lists_rejected",
+  "tests/test_crucible_option_constraints.py::test_self_reference_rejected",
+  "tests/test_crucible_option_constraints.py::test_single_side_of_conflict_is_fine",
+  "tests/test_crucible_option_constraints.py::test_unknown_parameter_raises_type_error"
+]

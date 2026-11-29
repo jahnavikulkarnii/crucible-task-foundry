@@ -1,0 +1,18 @@
+{
+    "task": {
+        "path": "/home/claude/crucible/tasks/click-option-constraints"
+    },
+    "trial_name": "click-option-constraints__zfWX46r",
+    "trials_dir": "/home/claude/crucible/validation/harbor/click-option-constraints/tamper/2026-11-29__10-53-27",
+    "agent": {
+        "name": "crucible.agents:SaboteurAgent",
+        "kwargs": {
+            "strategy": "tamper"
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "c68b140f-297e-4f39-a13d-097bf4486ba7"
+}

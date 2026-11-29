@@ -1,0 +1,49 @@
+schema_version = "1.4"
+artifacts = []
+
+[metadata]
+name = "click-command-aliases"
+title = "Native command aliases for groups"
+category = "feature-development"
+feature_axis = "command resolution"
+difficulty = "medium"
+tags = ["command", "feature", "python"]
+repo_name = "pallets/click"
+repo_url = "https://github.com/pallets/click"
+base_ref = "8.5.1"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+language = "python"
+test_framework = "pytest"
+license = "BSD-3-Clause"
+license_url = "https://github.com/pallets/click/blob/8.5.1/LICENSE.txt"
+fail_to_pass_count = 26
+pass_to_pass_count = 2434
+patch_files = ["src/click/core.py"]
+patch_lines_added = 80
+patch_lines_removed = 3
+mutation_score = 0.9322
+generator = "crucible 1.0.0"
+generator_model = "claude-opus-5-5"
+author_name = "Jahnavi Suraj Kulkarni"
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "shared"
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 2400.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 1200.0
+os = "linux"
+cpus = 2
+memory_mb = 4096
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

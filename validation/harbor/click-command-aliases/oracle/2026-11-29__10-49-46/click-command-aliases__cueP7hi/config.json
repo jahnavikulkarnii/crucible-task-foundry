@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/home/claude/crucible/tasks/click-command-aliases"
+    },
+    "trial_name": "click-command-aliases__cueP7hi",
+    "trials_dir": "/home/claude/crucible/validation/harbor/click-command-aliases/oracle/2026-11-29__10-49-46",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "80c8a033-7411-4dd6-ae02-b9d9c4b4d3c6"
+}

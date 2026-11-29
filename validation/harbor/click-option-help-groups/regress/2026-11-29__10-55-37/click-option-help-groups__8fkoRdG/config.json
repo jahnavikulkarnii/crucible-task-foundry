@@ -1,0 +1,19 @@
+{
+    "task": {
+        "path": "/home/claude/crucible/tasks/click-option-help-groups"
+    },
+    "trial_name": "click-option-help-groups__8fkoRdG",
+    "trials_dir": "/home/claude/crucible/validation/harbor/click-option-help-groups/regress/2026-11-29__10-55-37",
+    "agent": {
+        "name": "crucible.agents:SaboteurAgent",
+        "kwargs": {
+            "strategy": "regress",
+            "patch_file": "/home/claude/crucible/tasks/click-option-help-groups/solution/option-help-groups.patch"
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "2b179a9a-2c61-4c34-b251-2d0adf83bcda"
+}

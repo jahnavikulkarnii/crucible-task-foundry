@@ -1,0 +1,131 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..232ae52 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1384,6 +1384,9 @@ class Command:
+             if value is UNSET:
+                 ctx.params[name] = None
+ 
++        if not ctx.resilient_parsing:
++            self._check_option_constraints(ctx)
++
+         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+             ctx.fail(
+                 ngettext(
+@@ -1397,6 +1400,56 @@ class Command:
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+ 
++    def _check_option_constraints(self, ctx: Context) -> None:
++        """Enforce the ``conflicts_with`` and ``requires`` relationships declared
++        on this command's options. A parameter counts as "provided" when its
++        value came from the command line, an environment variable, or a prompt.
++        """
++        params = self.get_params(ctx)
++        by_name = {p.name: p for p in params if p.name is not None}
++
++        def provided(name: str) -> bool:
++            source = ctx.get_parameter_source(name)
++            return source is not None and source < ParameterSource.DEFAULT_MAP
++
++        def hint(param: Parameter) -> str:
++            if isinstance(param, Option) and param.opts:
++                return f"'{param.opts[0]}'"
++
++            return f"'{(param.name or '').upper()}'"
++
++        for param in params:
++            if not isinstance(param, Option) or param.name is None:
++                continue
++
++            for other in (*param.conflicts_with, *param.requires):
++                if other not in by_name:
++                    raise TypeError(
++                        f"Option {param.name!r} references unknown parameter"
++                        f" {other!r}."
++                    )
++
++            if not provided(param.name):
++                continue
++
++            for other in param.conflicts_with:
++                if provided(other):
++                    raise UsageError(
++                        _("{option} cannot be used together with {other}.").format(
++                            option=hint(param), other=hint(by_name[other])
++                        ),
++                        ctx,
++                    )
++
++            for other in param.requires:
++                if not provided(other):
++                    raise UsageError(
++                        _("{option} requires {other}.").format(
++                            option=hint(param), other=hint(by_name[other])
++                        ),
++                        ctx,
++                    )
++
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.
+@@ -2888,6 +2941,24 @@ class Parameter(ABC):
+         return self.type.shell_complete(ctx, self, incomplete)
+ 
+ 
++def _normalize_param_names(
++    value: str | cabc.Sequence[str] | None, attr: str
++) -> tuple[str, ...]:
++    if value is None:
++        return ()
++
++    if isinstance(value, str):
++        return (value,)
++
++    names = tuple(value)
++
++    for name in names:
++        if not isinstance(name, str):
++            raise TypeError(f"{attr!r} must contain parameter names as strings.")
++
++    return names
++
++
+ class Option(Parameter):
+     """Options are usually optional values on the command line and
+     have some extra features that arguments don't have.
+@@ -2999,6 +3070,8 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        conflicts_with: str | cabc.Sequence[str] | None = None,
++        requires: str | cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3010,6 +3083,25 @@ class Option(Parameter):
+             **attrs,
+         )
+ 
++        self.conflicts_with: tuple[str, ...] = _normalize_param_names(
++            conflicts_with, "conflicts_with"
++        )
++        self.requires: tuple[str, ...] = _normalize_param_names(requires, "requires")
++
++        if self.name is not None and (
++            self.name in self.conflicts_with or self.name in self.requires
++        ):
++            raise TypeError(
++                f"Option {self.name!r} cannot reference itself in"
++                " 'conflicts_with' or 'requires'."
++            )
++
++        if set(self.conflicts_with) & set(self.requires):
++            raise TypeError(
++                "A parameter cannot be listed in both 'conflicts_with' and"
++                " 'requires'."
++            )
++
+         # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``
+         # and ``self.prompt_required`` so this must run first.
+         if prompt is True:

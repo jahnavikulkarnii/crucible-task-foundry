@@ -1,0 +1,61 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..75ceaa7 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1296,15 +1296,29 @@ class Command:
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all the options into the formatter if they exist."""
+         opts = []
++        groups: dict[str, list[tuple[str, str]]] = {}
++
+         for param in self.get_params(ctx):
+             rv = param.get_help_record(ctx)
+-            if rv is not None and not isinstance(param, Argument):
++
++            if rv is None or isinstance(param, Argument):
++                continue
++
++            group = getattr(param, "help_group", None)
++
++            if group is None:
+                 opts.append(rv)
++            else:
++                groups.setdefault(group, []).append(rv)
+ 
+         if opts:
+             with formatter.section(_("Options")):
+                 formatter.write_dl(opts)
+ 
++        for group, records in groups.items():
++            with formatter.section(group):
++                formatter.write_dl(records)
++
+     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all arguments into the formatter, if at least one is documented.
+ 
+@@ -2999,6 +3013,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        help_group: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3010,6 +3025,17 @@ class Option(Parameter):
+             **attrs,
+         )
+ 
++        if help_group is not None:
++            if not isinstance(help_group, str):
++                raise TypeError("'help_group' must be a string or None.")
++
++            help_group = help_group.strip()
++
++            if not help_group:
++                raise ValueError("'help_group' must not be empty.")
++
++        self.help_group: str | None = help_group
++
+         # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``
+         # and ``self.prompt_required`` so this must run first.
+         if prompt is True:

@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-11-29__10-54-54",
+    "jobs_dir": "/home/claude/crucible/validation/harbor/click-option-help-groups/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/home/claude/crucible/tasks/click-option-help-groups"
+        }
+    ]
+}

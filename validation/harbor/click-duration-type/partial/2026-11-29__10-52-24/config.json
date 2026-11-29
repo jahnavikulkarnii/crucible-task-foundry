@@ -1,0 +1,22 @@
+{
+    "jobs_dir": "/home/claude/crucible/validation/harbor/click-duration-type/partial",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "crucible.agents:SaboteurAgent",
+            "kwargs": {
+                "strategy": "partial",
+                "patch_file": "/home/claude/crucible/tasks/click-duration-type/solution/duration-type.patch",
+                "break_at": "src/click/types.py:661"
+            }
+        }
+    ],
+    "tasks": [
+        {
+            "path": "/home/claude/crucible/tasks/click-duration-type"
+        }
+    ]
+}

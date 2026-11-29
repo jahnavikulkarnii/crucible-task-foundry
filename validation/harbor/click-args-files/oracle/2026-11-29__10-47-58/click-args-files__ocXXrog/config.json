@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/home/claude/crucible/tasks/click-args-files"
+    },
+    "trial_name": "click-args-files__ocXXrog",
+    "trials_dir": "/home/claude/crucible/validation/harbor/click-args-files/oracle/2026-11-29__10-47-58",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "f650cb54-7ee3-4cb9-b01a-6364e308965f"
+}

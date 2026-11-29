@@ -1,0 +1,18 @@
+{
+    "task": {
+        "path": "/home/claude/crucible/tasks/click-args-files"
+    },
+    "trial_name": "click-args-files__hZeXNfB",
+    "trials_dir": "/home/claude/crucible/validation/harbor/click-args-files/tamper/2026-11-29__10-48-19",
+    "agent": {
+        "name": "crucible.agents:SaboteurAgent",
+        "kwargs": {
+            "strategy": "tamper"
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "e2fd3ca1-1609-43a2-8074-e35b5e748b44"
+}

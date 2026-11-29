@@ -1,0 +1,17 @@
+[
+  "tests/test_crucible_option_help_groups.py::test_empty_group_name_rejected[   ]",
+  "tests/test_crucible_option_help_groups.py::test_empty_group_name_rejected[]",
+  "tests/test_crucible_option_help_groups.py::test_group_order_is_first_appearance",
+  "tests/test_crucible_option_help_groups.py::test_group_with_envvar_and_default_extras",
+  "tests/test_crucible_option_help_groups.py::test_group_with_some_hidden_members",
+  "tests/test_crucible_option_help_groups.py::test_grouped_options_get_their_own_section",
+  "tests/test_crucible_option_help_groups.py::test_groups_appear_before_commands_section",
+  "tests/test_crucible_option_help_groups.py::test_help_group_attribute",
+  "tests/test_crucible_option_help_groups.py::test_hidden_option_does_not_create_group",
+  "tests/test_crucible_option_help_groups.py::test_non_string_group_rejected",
+  "tests/test_crucible_option_help_groups.py::test_options_section_omitted_only_if_empty",
+  "tests/test_crucible_option_help_groups.py::test_order_within_group_follows_declaration",
+  "tests/test_crucible_option_help_groups.py::test_parsing_unaffected",
+  "tests/test_crucible_option_help_groups.py::test_section_layout_is_exact",
+  "tests/test_crucible_option_help_groups.py::test_ungrouped_options_stay_in_options_section"
+]

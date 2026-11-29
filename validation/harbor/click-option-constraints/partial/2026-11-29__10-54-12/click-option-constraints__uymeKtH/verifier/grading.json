@@ -1,0 +1,24 @@
+{
+  "status": "ok",
+  "reward": 0.571429,
+  "fail_to_pass": {
+    "total": 21,
+    "passed": 12,
+    "failed": [
+      "tests/test_crucible_option_constraints.py::test_conflict_detected",
+      "tests/test_crucible_option_constraints.py::test_conflict_is_symmetric_regardless_of_order",
+      "tests/test_crucible_option_constraints.py::test_conflicts_checked_before_requires",
+      "tests/test_crucible_option_constraints.py::test_constraints_in_group_subcommand",
+      "tests/test_crucible_option_constraints.py::test_environment_counts_as_provided",
+      "tests/test_crucible_option_constraints.py::test_multiple_names_and_first_violation_reported",
+      "tests/test_crucible_option_constraints.py::test_negative_flag_counts_as_provided",
+      "tests/test_crucible_option_constraints.py::test_requires_an_argument",
+      "tests/test_crucible_option_constraints.py::test_requires_missing"
+    ]
+  },
+  "pass_to_pass": {
+    "total": 2434,
+    "failed": [],
+    "n_failed": 0
+  }
+}

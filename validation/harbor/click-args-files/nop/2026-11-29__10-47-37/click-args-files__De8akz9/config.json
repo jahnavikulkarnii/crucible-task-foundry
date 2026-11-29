@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/home/claude/crucible/tasks/click-args-files"
+    },
+    "trial_name": "click-args-files__De8akz9",
+    "trials_dir": "/home/claude/crucible/validation/harbor/click-args-files/nop/2026-11-29__10-47-37",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "12552eaf-7bfb-4ffa-9914-6f1261e8e9db"
+}

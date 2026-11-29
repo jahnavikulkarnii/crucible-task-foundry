@@ -1,0 +1,62 @@
+{
+  "total": 80,
+  "killed": 78,
+  "score": 0.975,
+  "survivors": [
+    {
+      "file": "src/click/types.py",
+      "line": 659,
+      "operator": "return_none",
+      "source": "return \"DURATION\""
+    },
+    {
+      "file": "src/click/types.py",
+      "line": 669,
+      "operator": "const",
+      "source": "last_rank = -1"
+    }
+  ],
+  "before_hardening": {
+    "total": 80,
+    "killed": 74,
+    "score": 0.925
+  },
+  "survivors_before_hardening": [
+    {
+      "file": "src/click/types.py",
+      "line": 643,
+      "operator": "cmp:0",
+      "source": "if min is not None and max is not None and min > max:"
+    },
+    {
+      "file": "src/click/types.py",
+      "line": 659,
+      "operator": "return_none",
+      "source": "return \"DURATION\""
+    },
+    {
+      "file": "src/click/types.py",
+      "line": 669,
+      "operator": "const",
+      "source": "last_rank = -1"
+    },
+    {
+      "file": "src/click/types.py",
+      "line": 709,
+      "operator": "notdrop",
+      "source": "elif isinstance(value, (int, float)) and not isinstance(value, bool):"
+    },
+    {
+      "file": "src/click/types.py",
+      "line": 712,
+      "operator": "const",
+      "source": "_(\"{value!r} is not a valid duration.\").format(value=value),"
+    },
+    {
+      "file": "src/click/types.py",
+      "line": 751,
+      "operator": "return_none",
+      "source": "return \"Duration\""
+    }
+  ]
+}

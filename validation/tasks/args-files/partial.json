@@ -1,0 +1,8 @@
+{
+  "file": "src/click/core.py",
+  "line": 2907,
+  "function": "_expand_args_files",
+  "f2p_passed": 1,
+  "f2p_total": 23,
+  "expected_reward": 0.043478
+}

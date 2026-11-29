@@ -1,0 +1,8 @@
+.crucible_cache
+work
+validation
+tasks
+runs
+**/__pycache__
+*.egg-info
+.git

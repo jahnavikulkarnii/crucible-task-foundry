@@ -1,0 +1,20 @@
+{
+    "jobs_dir": "/home/claude/crucible/validation/harbor/click-command-aliases/tamper",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "crucible.agents:SaboteurAgent",
+            "kwargs": {
+                "strategy": "tamper"
+            }
+        }
+    ],
+    "tasks": [
+        {
+            "path": "/home/claude/crucible/tasks/click-command-aliases"
+        }
+    ]
+}

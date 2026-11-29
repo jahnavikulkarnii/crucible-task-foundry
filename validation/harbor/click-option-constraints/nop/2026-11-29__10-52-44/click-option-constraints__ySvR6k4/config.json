@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/home/claude/crucible/tasks/click-option-constraints"
+    },
+    "trial_name": "click-option-constraints__ySvR6k4",
+    "trials_dir": "/home/claude/crucible/validation/harbor/click-option-constraints/nop/2026-11-29__10-52-44",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "0dae49a8-b337-46f4-917b-099bf3dd4c96"
+}

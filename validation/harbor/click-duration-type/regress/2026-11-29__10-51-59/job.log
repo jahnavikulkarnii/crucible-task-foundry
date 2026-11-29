@@ -1,0 +1,7 @@
+Agent 'crucible-saboteur' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__0777a67b5ce4fd4828f171f10db7d7ee: docker inspect returned 1
+saboteur$ echo ZGlmZiAtLWdpdCBhL3NyYy9jbGljay9fX2luaXRfXy5weSBiL3NyYy9jbGljay9fX2luaXRfXy5weQppbmRleCBhMzRhYjAyLi42MWY4YzQyIDEwMDY -> 0
+saboteur$ git apply /tmp/ref.patch -> 0
+saboteur$ echo CmltcG9ydCBhc3QsIHN5cwpwYXRoLCBmdW5jID0gc3lzLmFyZ3ZbMV0sIHN5cy5hcmd2WzJdCnNyYyA9IG9wZW4ocGF0aCkucmVhZCgpCnRyZWUgPSB -> 0
+saboteur$ python /tmp/brk.py src/click/termui.py unstyle -> 0
+Collecting main service artifacts

@@ -1,0 +1,732 @@
+{
+  "profile": "/home/claude/crucible/profiles/click.toml",
+  "repo": "pallets/click",
+  "ref": "8.5.1",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "crucible": "1.0.0",
+  "llm_mode": "replay",
+  "model": "claude-opus-5-5",
+  "tasks": [
+    {
+      "slug": "args-files",
+      "title": "Argument files (@file expansion)",
+      "axis": "argv pre-processing",
+      "classification": {
+        "f2p": 23,
+        "p2p": 2435,
+        "p2p_feature_guards": 1,
+        "broken": 0,
+        "regressions": 0,
+        "flaky": 0,
+        "edit_error": null
+      },
+      "history": [
+        {
+          "attempt": 0,
+          "f2p": 20,
+          "p2p": 2435,
+          "p2p_feature_guards": 1,
+          "broken": 0,
+          "regressions": 0,
+          "flaky": 0,
+          "edit_error": null
+        },
+        {
+          "attempt": "harden",
+          "f2p": 23,
+          "p2p": 2435,
+          "p2p_feature_guards": 1,
+          "broken": 0,
+          "regressions": 0,
+          "flaky": 0,
+          "edit_error": null
+        }
+      ],
+      "mutation": {
+        "total": 61,
+        "killed": 61,
+        "score": 1.0,
+        "survivors": [],
+        "before_hardening": {
+          "total": 61,
+          "killed": 58,
+          "score": 0.9508
+        },
+        "survivors_before_hardening": [
+          {
+            "file": "src/click/core.py",
+            "line": 2930,
+            "operator": "delete_stmt",
+            "source": "result.append(arg)"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 2946,
+            "operator": "delete_stmt",
+            "source": "result.append(arg)"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 2963,
+            "operator": "boolop",
+            "source": "path=path, reason=e.strerror or e"
+          }
+        ]
+      },
+      "gates": {
+        "all_pass": true,
+        "gates": {
+          "patch_applies": {
+            "pass": true,
+            "detail": null
+          },
+          "no_regressions": {
+            "pass": true,
+            "detail": []
+          },
+          "all_feature_tests_pass_with_oracle": {
+            "pass": true,
+            "detail": {}
+          },
+          "deterministic_reruns": {
+            "pass": true,
+            "detail": []
+          },
+          "enough_fail_to_pass": {
+            "pass": true,
+            "detail": "23 f2p (min 8)"
+          },
+          "no_spec_leakage": {
+            "pass": true,
+            "detail": []
+          },
+          "spec_names_tested_api": {
+            "pass": true,
+            "detail": []
+          },
+          "hermetic_tests": {
+            "pass": true,
+            "detail": []
+          },
+          "mutation_score": {
+            "pass": true,
+            "detail": "61/61 = 1.0"
+          }
+        },
+        "patch": {
+          "files": [
+            "src/click/core.py"
+          ],
+          "added": 103,
+          "removed": 0
+        },
+        "test_functions": 24
+      },
+      "partial_credit_probe": {
+        "file": "src/click/core.py",
+        "line": 2907,
+        "function": "_expand_args_files",
+        "f2p_passed": 1,
+        "f2p_total": 23,
+        "expected_reward": 0.043478
+      },
+      "task_dir": "tasks/click-args-files",
+      "difficulty": "medium"
+    },
+    {
+      "slug": "option-constraints",
+      "title": "Declarative conflicts_with / requires option constraints",
+      "axis": "cross-parameter rules",
+      "classification": {
+        "f2p": 21,
+        "p2p": 2434,
+        "p2p_feature_guards": 0,
+        "broken": 0,
+        "regressions": 0,
+        "flaky": 0,
+        "edit_error": null
+      },
+      "history": [
+        {
+          "attempt": 0,
+          "f2p": 20,
+          "p2p": 2434,
+          "p2p_feature_guards": 0,
+          "broken": 0,
+          "regressions": 0,
+          "flaky": 0,
+          "edit_error": null
+        },
+        {
+          "attempt": "harden",
+          "f2p": 21,
+          "p2p": 2434,
+          "p2p_feature_guards": 0,
+          "broken": 0,
+          "regressions": 0,
+          "flaky": 0,
+          "edit_error": null
+        }
+      ],
+      "mutation": {
+        "total": 56,
+        "killed": 52,
+        "score": 0.9286,
+        "survivors": [
+          {
+            "file": "src/click/core.py",
+            "line": 1428,
+            "operator": "const",
+            "source": "f\"Option {param.name!r} references unknown parameter\""
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 3087,
+            "operator": "const",
+            "source": "conflicts_with, \"conflicts_with\""
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 3089,
+            "operator": "const",
+            "source": "self.requires: tuple[str, ...] = _normalize_param_names(requires, \"requires\")"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 3095,
+            "operator": "const",
+            "source": "f\"Option {self.name!r} cannot reference itself in\""
+          }
+        ],
+        "before_hardening": {
+          "total": 56,
+          "killed": 51,
+          "score": 0.9107
+        },
+        "survivors_before_hardening": [
+          {
+            "file": "src/click/core.py",
+            "line": 1428,
+            "operator": "const",
+            "source": "f\"Option {param.name!r} references unknown parameter\""
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 2957,
+            "operator": "raise_pass",
+            "source": "raise TypeError(f\"{attr!r} must contain parameter names as strings.\")"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 3087,
+            "operator": "const",
+            "source": "conflicts_with, \"conflicts_with\""
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 3089,
+            "operator": "const",
+            "source": "self.requires: tuple[str, ...] = _normalize_param_names(requires, \"requires\")"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 3095,
+            "operator": "const",
+            "source": "f\"Option {self.name!r} cannot reference itself in\""
+          }
+        ]
+      },
+      "gates": {
+        "all_pass": true,
+        "gates": {
+          "patch_applies": {
+            "pass": true,
+            "detail": null
+          },
+          "no_regressions": {
+            "pass": true,
+            "detail": []
+          },
+          "all_feature_tests_pass_with_oracle": {
+            "pass": true,
+            "detail": {}
+          },
+          "deterministic_reruns": {
+            "pass": true,
+            "detail": []
+          },
+          "enough_fail_to_pass": {
+            "pass": true,
+            "detail": "21 f2p (min 8)"
+          },
+          "no_spec_leakage": {
+            "pass": true,
+            "detail": []
+          },
+          "spec_names_tested_api": {
+            "pass": true,
+            "detail": []
+          },
+          "hermetic_tests": {
+            "pass": true,
+            "detail": []
+          },
+          "mutation_score": {
+            "pass": true,
+            "detail": "52/56 = 0.9286"
+          }
+        },
+        "patch": {
+          "files": [
+            "src/click/core.py"
+          ],
+          "added": 92,
+          "removed": 0
+        },
+        "test_functions": 21
+      },
+      "partial_credit_probe": {
+        "file": "src/click/core.py",
+        "line": 1415,
+        "function": "hint",
+        "f2p_passed": 12,
+        "f2p_total": 21,
+        "expected_reward": 0.571429
+      },
+      "task_dir": "tasks/click-option-constraints",
+      "difficulty": "medium"
+    },
+    {
+      "slug": "duration-type",
+      "title": "click.Duration parameter type",
+      "axis": "value conversion",
+      "classification": {
+        "f2p": 42,
+        "p2p": 2434,
+        "p2p_feature_guards": 0,
+        "broken": 0,
+        "regressions": 0,
+        "flaky": 0,
+        "edit_error": null
+      },
+      "history": [
+        {
+          "attempt": 0,
+          "f2p": 37,
+          "p2p": 2434,
+          "p2p_feature_guards": 0,
+          "broken": 0,
+          "regressions": 0,
+          "flaky": 0,
+          "edit_error": null
+        },
+        {
+          "attempt": "harden",
+          "f2p": 42,
+          "p2p": 2434,
+          "p2p_feature_guards": 0,
+          "broken": 0,
+          "regressions": 0,
+          "flaky": 0,
+          "edit_error": null
+        }
+      ],
+      "mutation": {
+        "total": 80,
+        "killed": 78,
+        "score": 0.975,
+        "survivors": [
+          {
+            "file": "src/click/types.py",
+            "line": 659,
+            "operator": "return_none",
+            "source": "return \"DURATION\""
+          },
+          {
+            "file": "src/click/types.py",
+            "line": 669,
+            "operator": "const",
+            "source": "last_rank = -1"
+          }
+        ],
+        "before_hardening": {
+          "total": 80,
+          "killed": 74,
+          "score": 0.925
+        },
+        "survivors_before_hardening": [
+          {
+            "file": "src/click/types.py",
+            "line": 643,
+            "operator": "cmp:0",
+            "source": "if min is not None and max is not None and min > max:"
+          },
+          {
+            "file": "src/click/types.py",
+            "line": 659,
+            "operator": "return_none",
+            "source": "return \"DURATION\""
+          },
+          {
+            "file": "src/click/types.py",
+            "line": 669,
+            "operator": "const",
+            "source": "last_rank = -1"
+          },
+          {
+            "file": "src/click/types.py",
+            "line": 709,
+            "operator": "notdrop",
+            "source": "elif isinstance(value, (int, float)) and not isinstance(value, bool):"
+          },
+          {
+            "file": "src/click/types.py",
+            "line": 712,
+            "operator": "const",
+            "source": "_(\"{value!r} is not a valid duration.\").format(value=value),"
+          },
+          {
+            "file": "src/click/types.py",
+            "line": 751,
+            "operator": "return_none",
+            "source": "return \"Duration\""
+          }
+        ]
+      },
+      "gates": {
+        "all_pass": true,
+        "gates": {
+          "patch_applies": {
+            "pass": true,
+            "detail": null
+          },
+          "no_regressions": {
+            "pass": true,
+            "detail": []
+          },
+          "all_feature_tests_pass_with_oracle": {
+            "pass": true,
+            "detail": {}
+          },
+          "deterministic_reruns": {
+            "pass": true,
+            "detail": []
+          },
+          "enough_fail_to_pass": {
+            "pass": true,
+            "detail": "42 f2p (min 8)"
+          },
+          "no_spec_leakage": {
+            "pass": true,
+            "detail": []
+          },
+          "spec_names_tested_api": {
+            "pass": true,
+            "detail": []
+          },
+          "hermetic_tests": {
+            "pass": true,
+            "detail": []
+          },
+          "mutation_score": {
+            "pass": true,
+            "detail": "78/80 = 0.975"
+          }
+        },
+        "patch": {
+          "files": [
+            "src/click/__init__.py",
+            "src/click/types.py"
+          ],
+          "added": 162,
+          "removed": 0
+        },
+        "test_functions": 19
+      },
+      "partial_credit_probe": {
+        "file": "src/click/types.py",
+        "line": 661,
+        "function": "_parse",
+        "f2p_passed": 8,
+        "f2p_total": 42,
+        "expected_reward": 0.190476
+      },
+      "task_dir": "tasks/click-duration-type",
+      "difficulty": "hard"
+    },
+    {
+      "slug": "command-aliases",
+      "title": "Native command aliases for groups",
+      "axis": "command resolution",
+      "classification": {
+        "f2p": 26,
+        "p2p": 2434,
+        "p2p_feature_guards": 0,
+        "broken": 0,
+        "regressions": 0,
+        "flaky": 0,
+        "edit_error": null
+      },
+      "history": [
+        {
+          "attempt": 0,
+          "f2p": 25,
+          "p2p": 2434,
+          "p2p_feature_guards": 0,
+          "broken": 0,
+          "regressions": 0,
+          "flaky": 0,
+          "edit_error": null
+        },
+        {
+          "attempt": "harden",
+          "f2p": 26,
+          "p2p": 2434,
+          "p2p_feature_guards": 0,
+          "broken": 0,
+          "regressions": 0,
+          "flaky": 0,
+          "edit_error": null
+        }
+      ],
+      "mutation": {
+        "total": 59,
+        "killed": 55,
+        "score": 0.9322,
+        "survivors": [
+          {
+            "file": "src/click/core.py",
+            "line": 1831,
+            "operator": "const",
+            "source": "raise ValueError(f\"Command {name!r} cannot use its own name as an alias.\")"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 1845,
+            "operator": "const",
+            "source": "f\"Alias {alias!r} of {name!r} is already used by\""
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 2020,
+            "operator": "return_none",
+            "source": "return cmd_name"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 2186,
+            "operator": "boolop",
+            "source": "if cmd is not None and cmd_name in getattr(cmd, \"aliases\", ()):"
+          }
+        ],
+        "before_hardening": {
+          "total": 59,
+          "killed": 55,
+          "score": 0.9322
+        },
+        "survivors_before_hardening": [
+          {
+            "file": "src/click/core.py",
+            "line": 1831,
+            "operator": "const",
+            "source": "raise ValueError(f\"Command {name!r} cannot use its own name as an alias.\")"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 1845,
+            "operator": "const",
+            "source": "f\"Alias {alias!r} of {name!r} is already used by\""
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 2020,
+            "operator": "return_none",
+            "source": "return cmd_name"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 2186,
+            "operator": "boolop",
+            "source": "if cmd is not None and cmd_name in getattr(cmd, \"aliases\", ()):"
+          }
+        ]
+      },
+      "gates": {
+        "all_pass": true,
+        "gates": {
+          "patch_applies": {
+            "pass": true,
+            "detail": null
+          },
+          "no_regressions": {
+            "pass": true,
+            "detail": []
+          },
+          "all_feature_tests_pass_with_oracle": {
+            "pass": true,
+            "detail": {}
+          },
+          "deterministic_reruns": {
+            "pass": true,
+            "detail": []
+          },
+          "enough_fail_to_pass": {
+            "pass": true,
+            "detail": "26 f2p (min 8)"
+          },
+          "no_spec_leakage": {
+            "pass": true,
+            "detail": []
+          },
+          "spec_names_tested_api": {
+            "pass": true,
+            "detail": []
+          },
+          "hermetic_tests": {
+            "pass": true,
+            "detail": []
+          },
+          "mutation_score": {
+            "pass": true,
+            "detail": "55/59 = 0.9322"
+          }
+        },
+        "patch": {
+          "files": [
+            "src/click/core.py"
+          ],
+          "added": 80,
+          "removed": 3
+        },
+        "test_functions": 23
+      },
+      "partial_credit_probe": null,
+      "task_dir": "tasks/click-command-aliases",
+      "difficulty": "medium"
+    },
+    {
+      "slug": "option-help-groups",
+      "title": "Group options under custom headings in --help",
+      "axis": "help rendering",
+      "classification": {
+        "f2p": 15,
+        "p2p": 2434,
+        "p2p_feature_guards": 0,
+        "broken": 0,
+        "regressions": 0,
+        "flaky": 0,
+        "edit_error": null
+      },
+      "history": [
+        {
+          "attempt": 0,
+          "f2p": 15,
+          "p2p": 2434,
+          "p2p_feature_guards": 0,
+          "broken": 0,
+          "regressions": 0,
+          "flaky": 0,
+          "edit_error": null
+        }
+      ],
+      "mutation": {
+        "total": 18,
+        "killed": 18,
+        "score": 1.0,
+        "survivors": []
+      },
+      "gates": {
+        "all_pass": true,
+        "gates": {
+          "patch_applies": {
+            "pass": true,
+            "detail": null
+          },
+          "no_regressions": {
+            "pass": true,
+            "detail": []
+          },
+          "all_feature_tests_pass_with_oracle": {
+            "pass": true,
+            "detail": {}
+          },
+          "deterministic_reruns": {
+            "pass": true,
+            "detail": []
+          },
+          "enough_fail_to_pass": {
+            "pass": true,
+            "detail": "15 f2p (min 8)"
+          },
+          "no_spec_leakage": {
+            "pass": true,
+            "detail": []
+          },
+          "spec_names_tested_api": {
+            "pass": true,
+            "detail": []
+          },
+          "hermetic_tests": {
+            "pass": true,
+            "detail": []
+          },
+          "mutation_score": {
+            "pass": true,
+            "detail": "18/18 = 1.0"
+          }
+        },
+        "patch": {
+          "files": [
+            "src/click/core.py"
+          ],
+          "added": 27,
+          "removed": 1
+        },
+        "test_functions": 14
+      },
+      "partial_credit_probe": null,
+      "task_dir": "tasks/click-option-help-groups",
+      "difficulty": "easy"
+    }
+  ],
+  "accepted": 5,
+  "seconds": 577.8,
+  "similarity_matrix": {
+    "args-files": {
+      "args-files": 1.0,
+      "option-constraints": 0.08,
+      "duration-type": 0.035,
+      "command-aliases": 0.012,
+      "option-help-groups": 0.037
+    },
+    "option-constraints": {
+      "args-files": 0.08,
+      "option-constraints": 1.0,
+      "duration-type": 0.01,
+      "command-aliases": 0.043,
+      "option-help-groups": 0.091
+    },
+    "duration-type": {
+      "args-files": 0.035,
+      "option-constraints": 0.01,
+      "duration-type": 1.0,
+      "command-aliases": 0.0,
+      "option-help-groups": 0.013
+    },
+    "command-aliases": {
+      "args-files": 0.012,
+      "option-constraints": 0.043,
+      "duration-type": 0.0,
+      "command-aliases": 1.0,
+      "option-help-groups": 0.125
+    },
+    "option-help-groups": {
+      "args-files": 0.037,
+      "option-constraints": 0.091,
+      "duration-type": 0.013,
+      "command-aliases": 0.125,
+      "option-help-groups": 1.0
+    }
+  },
+  "llm_calls_live": 0
+}

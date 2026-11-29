@@ -1,0 +1,14 @@
+{
+  "repo_test_dir": "tests",
+  "feature_test_file": "test_crucible_duration_type.py",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "source_dirs": [
+    "src/click"
+  ],
+  "reward_rules": {
+    "any_regression_failure": 0.0,
+    "all_feature_tests_pass": 1.0,
+    "otherwise": "passed_fail_to_pass / total_fail_to_pass",
+    "environment_crash": "null (no reward file written)"
+  }
+}

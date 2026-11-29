@@ -1,0 +1,559 @@
+{
+  "candidates": [
+    {
+      "slug": "duration-type",
+      "title": "click.Duration parameter type",
+      "axis": "value conversion",
+      "summary": "A built-in ParamType that parses human durations such as 90s, 1h30m, 1.5d or 250ms into datetime.timedelta, with inclusive min/max bounds and a configurable unit for bare numbers.",
+      "touched_modules": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "new_identifiers": [
+        "Duration",
+        "DurationInfoDict",
+        "default_unit"
+      ],
+      "behaviours": [
+        "components ordered largest to smallest, each unit once",
+        "bare number only when it is the whole value",
+        "whitespace tolerant",
+        "timedelta passthrough",
+        "numeric python values use default_unit",
+        "inclusive bounds with exact messages",
+        "metavar DURATION",
+        "info dict with float seconds"
+      ],
+      "user_value": "Every CLI that takes a timeout or interval stops hand-rolling duration parsing.",
+      "probe": "import click\nassert click.Duration().convert('1h30m', None, None).total_seconds() == 5400\n"
+    },
+    {
+      "slug": "option-constraints",
+      "title": "Declarative conflicts_with / requires option constraints",
+      "axis": "cross-parameter rules",
+      "summary": "Options declare conflicts_with and requires relationships by parameter name. After parsing, Click enforces them using parameter sources, so defaults and default_map never trigger a rule while command line, environment and prompt values do.",
+      "touched_modules": [
+        "src/click/core.py"
+      ],
+      "new_identifiers": [
+        "conflicts_with",
+        "_check_option_constraints"
+      ],
+      "behaviours": [
+        "provided means COMMANDLINE, ENVIRONMENT or PROMPT source",
+        "conflict symmetric regardless of order",
+        "requires directional",
+        "conflicts checked before requires",
+        "first violation reported",
+        "display names first flag or upper-cased argument name",
+        "unknown names raise TypeError at parse time",
+        "self-reference and overlap rejected at construction",
+        "resilient parsing skips checks"
+      ],
+      "user_value": "Removes hand-written validation callbacks and gives consistent errors.",
+      "probe": "import click\nfrom click.testing import CliRunner\n@click.command()\n@click.option('--a', is_flag=True, conflicts_with='b')\n@click.option('--b', is_flag=True)\ndef cli(a, b): pass\nr = CliRunner().invoke(cli, ['--a', '--b'])\nassert 'cannot be used together' in r.output\n"
+    },
+    {
+      "slug": "option-help-groups",
+      "title": "Group options under custom headings in --help",
+      "axis": "help rendering",
+      "summary": "A help_group attribute on options moves them out of the flat Options section into named help sections ordered by first appearance, keeping per-section layout, hidden-option rules and placing all sections before Commands.",
+      "touched_modules": [
+        "src/click/core.py"
+      ],
+      "new_identifiers": [
+        "help_group"
+      ],
+      "behaviours": [
+        "ungrouped options and --help stay in Options",
+        "group order by first appearance",
+        "declaration order inside a group",
+        "hidden-only groups omitted",
+        "Options omitted only when empty",
+        "sections before Commands",
+        "name stripped, empty rejected, non-string rejected"
+      ],
+      "user_value": "Large CLIs get readable, git/docker-style help pages.",
+      "probe": "import click\n@click.command()\n@click.option('--host', help_group='Network')\ndef cli(host): pass\nassert 'Network:' in cli.get_help(click.Context(cli, info_name='cli'))\n"
+    },
+    {
+      "slug": "command-aliases",
+      "title": "Native command aliases for groups",
+      "axis": "command resolution",
+      "summary": "Commands accept aliases; groups resolve them in get_command, invoke them under the canonical name, list them as 'name (a, b)' in help, include them in typo suggestions, and reject any alias collision at registration.",
+      "touched_modules": [
+        "src/click/core.py"
+      ],
+      "new_identifiers": [
+        "aliases",
+        "_canonical_command_name"
+      ],
+      "behaviours": [
+        "canonical info_name and invoked_subcommand",
+        "help label with aliases",
+        "list_commands unchanged",
+        "collision rules on add_command",
+        "constructor commands resolve aliases",
+        "chain mode and CommandCollection",
+        "hidden commands still resolve"
+      ],
+      "user_value": "ls/rm-style shortcuts without subclassing Group.",
+      "probe": "import click\nfrom click.testing import CliRunner\n@click.group()\ndef cli(): pass\n@cli.command(aliases=['ls'])\ndef list_(): click.echo('ok')\nassert CliRunner().invoke(cli, ['ls']).output == 'ok\\n'\n"
+    },
+    {
+      "slug": "args-files",
+      "title": "Argument files (@file expansion)",
+      "axis": "argv pre-processing",
+      "summary": "An opt-in args_file_prefix context setting expands @path tokens into arguments read from files (comments, blank lines, shlex quoting), recursively with cycle detection, with @@ escaping and -- passthrough, before the root command parses.",
+      "touched_modules": [
+        "src/click/core.py"
+      ],
+      "new_identifiers": [
+        "args_file_prefix",
+        "_expand_args_files"
+      ],
+      "behaviours": [
+        "disabled by default",
+        "in-place expansion preserves order",
+        "comments and blank lines",
+        "shlex quoting",
+        "nested files and cycle error",
+        "double prefix escape",
+        "bare prefix passthrough",
+        "no expansion after --",
+        "root-only expansion, inherited setting",
+        "usage errors for missing file and bad quoting",
+        "resilient parsing never errors"
+      ],
+      "user_value": "Long reproducible command lines and Windows length limits, like argparse fromfile_prefix_chars.",
+      "probe": "import click, os, tempfile\n@click.command(context_settings={'args_file_prefix': '@'})\n@click.option('--name')\ndef cli(name): print(name)\nd = tempfile.mkdtemp(); p = os.path.join(d, 'a.txt'); open(p, 'w').write('--name x\\n')\nctx = cli.make_context('cli', ['@' + p])\nassert ctx.params['name'] == 'x'\n"
+    },
+    {
+      "slug": "command-typo-suggestions",
+      "title": "Suggest the closest subcommand on typos",
+      "axis": "error messages",
+      "summary": "When an unknown subcommand is typed, suggest the closest registered command names in the error message.",
+      "touched_modules": [
+        "src/click/exceptions.py",
+        "src/click/core.py"
+      ],
+      "new_identifiers": [
+        "suggest_commands"
+      ],
+      "behaviours": [
+        "difflib close matches",
+        "multiple suggestions"
+      ],
+      "user_value": "Friendlier errors.",
+      "probe": "import click\nfrom click.testing import CliRunner\n@click.group()\ndef cli(): pass\n@cli.command()\ndef status(): pass\nr = CliRunner().invoke(cli, ['stauts'])\nassert \"Did you mean 'status'\" in r.output\n"
+    },
+    {
+      "slug": "option-deprecation-notice",
+      "title": "Deprecation notices for options",
+      "axis": "deprecation",
+      "summary": "Options can be marked deprecated with a custom message that is printed when used and shown in help.",
+      "touched_modules": [
+        "src/click/core.py"
+      ],
+      "new_identifiers": [
+        "deprecated"
+      ],
+      "behaviours": [
+        "warning when used",
+        "help marker"
+      ],
+      "user_value": "Smooth CLI evolution.",
+      "probe": "import click\nclick.Option(['--x'], deprecated='use --y')\n"
+    },
+    {
+      "slug": "mutually-exclusive-option-groups",
+      "title": "Mutually exclusive option group decorator",
+      "axis": "cross-parameter rules",
+      "summary": "A click.option_group decorator declares that at most one of several options may be provided, reporting a usage error that names the conflicting options.",
+      "touched_modules": [
+        "src/click/core.py",
+        "src/click/decorators.py"
+      ],
+      "new_identifiers": [
+        "option_group",
+        "MutuallyExclusiveGroup"
+      ],
+      "behaviours": [
+        "at most one provided",
+        "conflict error names options"
+      ],
+      "user_value": "Simpler exclusive choices.",
+      "probe": "import click\nassert hasattr(click, 'option_group')\n"
+    }
+  ],
+  "rejected": [
+    {
+      "slug": "command-typo-suggestions",
+      "title": "Suggest the closest subcommand on typos",
+      "axis": "error messages",
+      "summary": "When an unknown subcommand is typed, suggest the closest registered command names in the error message.",
+      "touched_modules": [
+        "src/click/exceptions.py",
+        "src/click/core.py"
+      ],
+      "new_identifiers": [
+        "suggest_commands"
+      ],
+      "behaviours": [
+        "difflib close matches",
+        "multiple suggestions"
+      ],
+      "user_value": "Friendlier errors.",
+      "probe": "import click\nfrom click.testing import CliRunner\n@click.group()\ndef cli(): pass\n@cli.command()\ndef status(): pass\nr = CliRunner().invoke(cli, ['stauts'])\nassert \"Did you mean 'status'\" in r.output\n",
+      "novelty": "behaviour probe already passes at base commit (feature exists)"
+    },
+    {
+      "slug": "option-deprecation-notice",
+      "title": "Deprecation notices for options",
+      "axis": "deprecation",
+      "summary": "Options can be marked deprecated with a custom message that is printed when used and shown in help.",
+      "touched_modules": [
+        "src/click/core.py"
+      ],
+      "new_identifiers": [
+        "deprecated"
+      ],
+      "behaviours": [
+        "warning when used",
+        "help marker"
+      ],
+      "user_value": "Smooth CLI evolution.",
+      "probe": "import click\nclick.Option(['--x'], deprecated='use --y')\n",
+      "novelty": "identifier 'deprecated' already present at cf19179e8e"
+    }
+  ],
+  "novel": [
+    {
+      "slug": "duration-type",
+      "title": "click.Duration parameter type",
+      "axis": "value conversion",
+      "summary": "A built-in ParamType that parses human durations such as 90s, 1h30m, 1.5d or 250ms into datetime.timedelta, with inclusive min/max bounds and a configurable unit for bare numbers.",
+      "touched_modules": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "new_identifiers": [
+        "Duration",
+        "DurationInfoDict",
+        "default_unit"
+      ],
+      "behaviours": [
+        "components ordered largest to smallest, each unit once",
+        "bare number only when it is the whole value",
+        "whitespace tolerant",
+        "timedelta passthrough",
+        "numeric python values use default_unit",
+        "inclusive bounds with exact messages",
+        "metavar DURATION",
+        "info dict with float seconds"
+      ],
+      "user_value": "Every CLI that takes a timeout or interval stops hand-rolling duration parsing.",
+      "probe": "import click\nassert click.Duration().convert('1h30m', None, None).total_seconds() == 5400\n",
+      "novelty": "novel"
+    },
+    {
+      "slug": "option-constraints",
+      "title": "Declarative conflicts_with / requires option constraints",
+      "axis": "cross-parameter rules",
+      "summary": "Options declare conflicts_with and requires relationships by parameter name. After parsing, Click enforces them using parameter sources, so defaults and default_map never trigger a rule while command line, environment and prompt values do.",
+      "touched_modules": [
+        "src/click/core.py"
+      ],
+      "new_identifiers": [
+        "conflicts_with",
+        "_check_option_constraints"
+      ],
+      "behaviours": [
+        "provided means COMMANDLINE, ENVIRONMENT or PROMPT source",
+        "conflict symmetric regardless of order",
+        "requires directional",
+        "conflicts checked before requires",
+        "first violation reported",
+        "display names first flag or upper-cased argument name",
+        "unknown names raise TypeError at parse time",
+        "self-reference and overlap rejected at construction",
+        "resilient parsing skips checks"
+      ],
+      "user_value": "Removes hand-written validation callbacks and gives consistent errors.",
+      "probe": "import click\nfrom click.testing import CliRunner\n@click.command()\n@click.option('--a', is_flag=True, conflicts_with='b')\n@click.option('--b', is_flag=True)\ndef cli(a, b): pass\nr = CliRunner().invoke(cli, ['--a', '--b'])\nassert 'cannot be used together' in r.output\n",
+      "novelty": "novel"
+    },
+    {
+      "slug": "option-help-groups",
+      "title": "Group options under custom headings in --help",
+      "axis": "help rendering",
+      "summary": "A help_group attribute on options moves them out of the flat Options section into named help sections ordered by first appearance, keeping per-section layout, hidden-option rules and placing all sections before Commands.",
+      "touched_modules": [
+        "src/click/core.py"
+      ],
+      "new_identifiers": [
+        "help_group"
+      ],
+      "behaviours": [
+        "ungrouped options and --help stay in Options",
+        "group order by first appearance",
+        "declaration order inside a group",
+        "hidden-only groups omitted",
+        "Options omitted only when empty",
+        "sections before Commands",
+        "name stripped, empty rejected, non-string rejected"
+      ],
+      "user_value": "Large CLIs get readable, git/docker-style help pages.",
+      "probe": "import click\n@click.command()\n@click.option('--host', help_group='Network')\ndef cli(host): pass\nassert 'Network:' in cli.get_help(click.Context(cli, info_name='cli'))\n",
+      "novelty": "novel"
+    },
+    {
+      "slug": "command-aliases",
+      "title": "Native command aliases for groups",
+      "axis": "command resolution",
+      "summary": "Commands accept aliases; groups resolve them in get_command, invoke them under the canonical name, list them as 'name (a, b)' in help, include them in typo suggestions, and reject any alias collision at registration.",
+      "touched_modules": [
+        "src/click/core.py"
+      ],
+      "new_identifiers": [
+        "aliases",
+        "_canonical_command_name"
+      ],
+      "behaviours": [
+        "canonical info_name and invoked_subcommand",
+        "help label with aliases",
+        "list_commands unchanged",
+        "collision rules on add_command",
+        "constructor commands resolve aliases",
+        "chain mode and CommandCollection",
+        "hidden commands still resolve"
+      ],
+      "user_value": "ls/rm-style shortcuts without subclassing Group.",
+      "probe": "import click\nfrom click.testing import CliRunner\n@click.group()\ndef cli(): pass\n@cli.command(aliases=['ls'])\ndef list_(): click.echo('ok')\nassert CliRunner().invoke(cli, ['ls']).output == 'ok\\n'\n",
+      "novelty": "novel"
+    },
+    {
+      "slug": "args-files",
+      "title": "Argument files (@file expansion)",
+      "axis": "argv pre-processing",
+      "summary": "An opt-in args_file_prefix context setting expands @path tokens into arguments read from files (comments, blank lines, shlex quoting), recursively with cycle detection, with @@ escaping and -- passthrough, before the root command parses.",
+      "touched_modules": [
+        "src/click/core.py"
+      ],
+      "new_identifiers": [
+        "args_file_prefix",
+        "_expand_args_files"
+      ],
+      "behaviours": [
+        "disabled by default",
+        "in-place expansion preserves order",
+        "comments and blank lines",
+        "shlex quoting",
+        "nested files and cycle error",
+        "double prefix escape",
+        "bare prefix passthrough",
+        "no expansion after --",
+        "root-only expansion, inherited setting",
+        "usage errors for missing file and bad quoting",
+        "resilient parsing never errors"
+      ],
+      "user_value": "Long reproducible command lines and Windows length limits, like argparse fromfile_prefix_chars.",
+      "probe": "import click, os, tempfile\n@click.command(context_settings={'args_file_prefix': '@'})\n@click.option('--name')\ndef cli(name): print(name)\nd = tempfile.mkdtemp(); p = os.path.join(d, 'a.txt'); open(p, 'w').write('--name x\\n')\nctx = cli.make_context('cli', ['@' + p])\nassert ctx.params['name'] == 'x'\n",
+      "novelty": "novel"
+    },
+    {
+      "slug": "mutually-exclusive-option-groups",
+      "title": "Mutually exclusive option group decorator",
+      "axis": "cross-parameter rules",
+      "summary": "A click.option_group decorator declares that at most one of several options may be provided, reporting a usage error that names the conflicting options.",
+      "touched_modules": [
+        "src/click/core.py",
+        "src/click/decorators.py"
+      ],
+      "new_identifiers": [
+        "option_group",
+        "MutuallyExclusiveGroup"
+      ],
+      "behaviours": [
+        "at most one provided",
+        "conflict error names options"
+      ],
+      "user_value": "Simpler exclusive choices.",
+      "probe": "import click\nassert hasattr(click, 'option_group')\n",
+      "novelty": "novel"
+    }
+  ],
+  "selected": [
+    {
+      "slug": "args-files",
+      "title": "Argument files (@file expansion)",
+      "axis": "argv pre-processing",
+      "summary": "An opt-in args_file_prefix context setting expands @path tokens into arguments read from files (comments, blank lines, shlex quoting), recursively with cycle detection, with @@ escaping and -- passthrough, before the root command parses.",
+      "touched_modules": [
+        "src/click/core.py"
+      ],
+      "new_identifiers": [
+        "args_file_prefix",
+        "_expand_args_files"
+      ],
+      "behaviours": [
+        "disabled by default",
+        "in-place expansion preserves order",
+        "comments and blank lines",
+        "shlex quoting",
+        "nested files and cycle error",
+        "double prefix escape",
+        "bare prefix passthrough",
+        "no expansion after --",
+        "root-only expansion, inherited setting",
+        "usage errors for missing file and bad quoting",
+        "resilient parsing never errors"
+      ],
+      "user_value": "Long reproducible command lines and Windows length limits, like argparse fromfile_prefix_chars.",
+      "probe": "import click, os, tempfile\n@click.command(context_settings={'args_file_prefix': '@'})\n@click.option('--name')\ndef cli(name): print(name)\nd = tempfile.mkdtemp(); p = os.path.join(d, 'a.txt'); open(p, 'w').write('--name x\\n')\nctx = cli.make_context('cli', ['@' + p])\nassert ctx.params['name'] == 'x'\n",
+      "novelty": "novel"
+    },
+    {
+      "slug": "option-constraints",
+      "title": "Declarative conflicts_with / requires option constraints",
+      "axis": "cross-parameter rules",
+      "summary": "Options declare conflicts_with and requires relationships by parameter name. After parsing, Click enforces them using parameter sources, so defaults and default_map never trigger a rule while command line, environment and prompt values do.",
+      "touched_modules": [
+        "src/click/core.py"
+      ],
+      "new_identifiers": [
+        "conflicts_with",
+        "_check_option_constraints"
+      ],
+      "behaviours": [
+        "provided means COMMANDLINE, ENVIRONMENT or PROMPT source",
+        "conflict symmetric regardless of order",
+        "requires directional",
+        "conflicts checked before requires",
+        "first violation reported",
+        "display names first flag or upper-cased argument name",
+        "unknown names raise TypeError at parse time",
+        "self-reference and overlap rejected at construction",
+        "resilient parsing skips checks"
+      ],
+      "user_value": "Removes hand-written validation callbacks and gives consistent errors.",
+      "probe": "import click\nfrom click.testing import CliRunner\n@click.command()\n@click.option('--a', is_flag=True, conflicts_with='b')\n@click.option('--b', is_flag=True)\ndef cli(a, b): pass\nr = CliRunner().invoke(cli, ['--a', '--b'])\nassert 'cannot be used together' in r.output\n",
+      "novelty": "novel"
+    },
+    {
+      "slug": "duration-type",
+      "title": "click.Duration parameter type",
+      "axis": "value conversion",
+      "summary": "A built-in ParamType that parses human durations such as 90s, 1h30m, 1.5d or 250ms into datetime.timedelta, with inclusive min/max bounds and a configurable unit for bare numbers.",
+      "touched_modules": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "new_identifiers": [
+        "Duration",
+        "DurationInfoDict",
+        "default_unit"
+      ],
+      "behaviours": [
+        "components ordered largest to smallest, each unit once",
+        "bare number only when it is the whole value",
+        "whitespace tolerant",
+        "timedelta passthrough",
+        "numeric python values use default_unit",
+        "inclusive bounds with exact messages",
+        "metavar DURATION",
+        "info dict with float seconds"
+      ],
+      "user_value": "Every CLI that takes a timeout or interval stops hand-rolling duration parsing.",
+      "probe": "import click\nassert click.Duration().convert('1h30m', None, None).total_seconds() == 5400\n",
+      "novelty": "novel"
+    },
+    {
+      "slug": "command-aliases",
+      "title": "Native command aliases for groups",
+      "axis": "command resolution",
+      "summary": "Commands accept aliases; groups resolve them in get_command, invoke them under the canonical name, list them as 'name (a, b)' in help, include them in typo suggestions, and reject any alias collision at registration.",
+      "touched_modules": [
+        "src/click/core.py"
+      ],
+      "new_identifiers": [
+        "aliases",
+        "_canonical_command_name"
+      ],
+      "behaviours": [
+        "canonical info_name and invoked_subcommand",
+        "help label with aliases",
+        "list_commands unchanged",
+        "collision rules on add_command",
+        "constructor commands resolve aliases",
+        "chain mode and CommandCollection",
+        "hidden commands still resolve"
+      ],
+      "user_value": "ls/rm-style shortcuts without subclassing Group.",
+      "probe": "import click\nfrom click.testing import CliRunner\n@click.group()\ndef cli(): pass\n@cli.command(aliases=['ls'])\ndef list_(): click.echo('ok')\nassert CliRunner().invoke(cli, ['ls']).output == 'ok\\n'\n",
+      "novelty": "novel"
+    },
+    {
+      "slug": "option-help-groups",
+      "title": "Group options under custom headings in --help",
+      "axis": "help rendering",
+      "summary": "A help_group attribute on options moves them out of the flat Options section into named help sections ordered by first appearance, keeping per-section layout, hidden-option rules and placing all sections before Commands.",
+      "touched_modules": [
+        "src/click/core.py"
+      ],
+      "new_identifiers": [
+        "help_group"
+      ],
+      "behaviours": [
+        "ungrouped options and --help stay in Options",
+        "group order by first appearance",
+        "declaration order inside a group",
+        "hidden-only groups omitted",
+        "Options omitted only when empty",
+        "sections before Commands",
+        "name stripped, empty rejected, non-string rejected"
+      ],
+      "user_value": "Large CLIs get readable, git/docker-style help pages.",
+      "probe": "import click\n@click.command()\n@click.option('--host', help_group='Network')\ndef cli(host): pass\nassert 'Network:' in cli.get_help(click.Context(cli, info_name='cli'))\n",
+      "novelty": "novel"
+    }
+  ],
+  "similarity_matrix": {
+    "args-files": {
+      "args-files": 1.0,
+      "option-constraints": 0.08,
+      "duration-type": 0.035,
+      "command-aliases": 0.012,
+      "option-help-groups": 0.037
+    },
+    "option-constraints": {
+      "args-files": 0.08,
+      "option-constraints": 1.0,
+      "duration-type": 0.01,
+      "command-aliases": 0.043,
+      "option-help-groups": 0.091
+    },
+    "duration-type": {
+      "args-files": 0.035,
+      "option-constraints": 0.01,
+      "duration-type": 1.0,
+      "command-aliases": 0.0,
+      "option-help-groups": 0.013
+    },
+    "command-aliases": {
+      "args-files": 0.012,
+      "option-constraints": 0.043,
+      "duration-type": 0.0,
+      "command-aliases": 1.0,
+      "option-help-groups": 0.125
+    },
+    "option-help-groups": {
+      "args-files": 0.037,
+      "option-constraints": 0.091,
+      "duration-type": 0.013,
+      "command-aliases": 0.125,
+      "option-help-groups": 1.0
+    }
+  },
+  "upstream_head": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+}

@@ -1,0 +1,19 @@
+{
+    "task": {
+        "path": "/home/claude/crucible/tasks/click-command-aliases"
+    },
+    "trial_name": "click-command-aliases__PG7nJAf",
+    "trials_dir": "/home/claude/crucible/validation/harbor/click-command-aliases/regress/2026-11-29__10-50-31",
+    "agent": {
+        "name": "crucible.agents:SaboteurAgent",
+        "kwargs": {
+            "strategy": "regress",
+            "patch_file": "/home/claude/crucible/tasks/click-command-aliases/solution/command-aliases.patch"
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "79b971e7-2df6-4cfd-b397-65d0df4c7dae"
+}

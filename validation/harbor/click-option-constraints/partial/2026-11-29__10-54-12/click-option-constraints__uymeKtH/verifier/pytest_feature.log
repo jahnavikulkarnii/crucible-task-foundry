@@ -1,0 +1,142 @@
+$ /usr/local/bin/python -m pytest -p crucible_outcomes -p no:cacheprovider -q -rN --color=no tests/test_crucible_option_constraints.py
+..FF.F.F..FFFF.....F.                                                    [100%]
+=================================== FAILURES ===================================
+____________________________ test_conflict_detected ____________________________
+
+runner = <click.testing.CliRunner object at 0x7fb5b4d806e0>
+
+    def test_conflict_detected(runner):
+        result = runner.invoke(_export_cmd(), ["--json", "--csv"])
+>       assert result.exit_code == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_option_constraints.py:33: AssertionError
+________________ test_conflict_is_symmetric_regardless_of_order ________________
+
+runner = <click.testing.CliRunner object at 0x7fb5b4d542c0>
+
+    def test_conflict_is_symmetric_regardless_of_order(runner):
+        result = runner.invoke(_export_cmd(), ["--csv", "--json"])
+>       assert result.exit_code == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_option_constraints.py:39: AssertionError
+____________________________ test_requires_missing _____________________________
+
+runner = <click.testing.CliRunner object at 0x7fb5b4d8b020>
+
+    def test_requires_missing(runner):
+        result = runner.invoke(_export_cmd(), ["-o", "out.json"])
+>       assert result.exit_code == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_option_constraints.py:51: AssertionError
+_____________________ test_environment_counts_as_provided ______________________
+
+runner = <click.testing.CliRunner object at 0x7fb5b4d56810>
+
+    def test_environment_counts_as_provided(runner):
+        result = runner.invoke(_export_cmd(), ["--password", "pw"], env={"APP_USER": "bob"})
+        assert result.exit_code == 0, result.output
+        result = runner.invoke(_export_cmd(), [], env={"APP_PASSWORD": "pw"})
+>       assert result.exit_code == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_option_constraints.py:64: AssertionError
+____________________ test_negative_flag_counts_as_provided _____________________
+
+runner = <click.testing.CliRunner object at 0x7fb5b4d88fb0>
+
+    def test_negative_flag_counts_as_provided(runner):
+        @click.command()
+        @click.option("--color/--no-color", default=True, conflicts_with="plain")
+        @click.option("--plain", is_flag=True)
+        def cli(color, plain):
+            click.echo("ok")
+    
+        result = runner.invoke(cli, ["--no-color", "--plain"])
+>       assert result.exit_code == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_option_constraints.py:100: AssertionError
+__________________________ test_requires_an_argument ___________________________
+
+runner = <click.testing.CliRunner object at 0x7fb5b4d56750>
+
+    def test_requires_an_argument(runner):
+        @click.command()
+        @click.option("--recursive", is_flag=True, requires="path")
+        @click.argument("path", required=False)
+        def cli(recursive, path):
+            click.echo(f"{recursive} {path}")
+    
+        assert runner.invoke(cli, ["--recursive", "src"]).exit_code == 0
+        result = runner.invoke(cli, ["--recursive"])
+>       assert result.exit_code == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_option_constraints.py:113: AssertionError
+_______________ test_multiple_names_and_first_violation_reported _______________
+
+runner = <click.testing.CliRunner object at 0x7fb5b4dcde20>
+
+    def test_multiple_names_and_first_violation_reported(runner):
+        @click.command()
+        @click.option("--all", "all_", is_flag=True, conflicts_with=["include", "exclude"])
+        @click.option("--include")
+        @click.option("--exclude")
+        def cli(all_, include, exclude):
+            click.echo("ok")
+    
+        result = runner.invoke(cli, ["--all", "--exclude", "x"])
+>       assert result.exit_code == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_option_constraints.py:126: AssertionError
+____________________ test_conflicts_checked_before_requires ____________________
+
+runner = <click.testing.CliRunner object at 0x7fb5b4dcf1a0>
+
+    def test_conflicts_checked_before_requires(runner):
+        @click.command()
+        @click.option("--a", conflicts_with="b", requires="c")
+        @click.option("--b")
+        @click.option("--c")
+        def cli(a, b, c):
+            click.echo("ok")
+    
+        result = runner.invoke(cli, ["--a", "1", "--b", "2"])
+>       assert "cannot be used together with" in result.output
+E       AssertionError: assert 'cannot be used together with' in ''
+E        +  where '' = <Result RuntimeError('crucible partial-credit probe')>.output
+
+tests/test_crucible_option_constraints.py:141: AssertionError
+_____________________ test_constraints_in_group_subcommand _____________________
+
+runner = <click.testing.CliRunner object at 0x7fb5b4dcdfd0>
+
+    def test_constraints_in_group_subcommand(runner):
+        @click.group()
+        def grp():
+            pass
+    
+        @grp.command()
+        @click.option("--dry-run", is_flag=True, conflicts_with="force")
+        @click.option("--force", is_flag=True)
+        def deploy(dry_run, force):
+            click.echo("deployed")
+    
+        result = runner.invoke(grp, ["deploy", "--force", "--dry-run"])
+>       assert result.exit_code == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = <Result RuntimeError('crucible partial-credit probe')>.exit_code
+
+tests/test_crucible_option_constraints.py:199: AssertionError
+9 failed, 12 passed in 0.07s
