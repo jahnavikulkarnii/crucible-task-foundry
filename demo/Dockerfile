@@ -1,7 +1,7 @@
 # Live verifier demo for Crucible. Build context: repository root.
 #   docker build -f demo/Dockerfile -t crucible-demo . && docker run -p 7860:7860 crucible-demo
 FROM python:3.12-slim
-RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates less && rm -rf /var/lib/apt/lists/*
 # pallets/click at the exact base commit, with the same pinned test stack as the task images
 RUN git init -q /work/click && cd /work/click \
  && git remote add origin https://github.com/pallets/click.git \
