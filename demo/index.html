@@ -71,7 +71,7 @@
 <section id="view-report" hidden style="padding:22px 32px"><div class="md" id="report"></div></section>
 <section id="view-about" hidden style="padding:22px 32px"><div class="md" id="about"></div></section>
 <footer>Source: <a href="https://github.com/jahnavikulkarnii/crucible-task-foundry" target="_blank">github.com/jahnavikulkarnii/crucible-task-foundry</a>
- · Runs are queued and executed one at a time on a shared CPU (about 10–30 s each: the full 2,400-test click suite runs every time).</footer>
+ · Runs are queued and executed one at a time on a small free server: each run takes about 1 minute because the full 2,400-test click suite runs every time. If the page was idle, the first load can take up to a minute while the server wakes up.</footer>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
