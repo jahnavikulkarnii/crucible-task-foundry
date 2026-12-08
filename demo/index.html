@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crucible · live Harbor task verifier</title>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<style>
+  :root{--bg:#0f1115;--panel:#171a21;--line:#262b36;--ink:#e7e9ee;--mute:#9aa3b2;--acc:#ff7a3d;--ok:#3fbf7f;--bad:#e5534b;--mid:#d9a520}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  a{color:var(--acc)}
+  header{padding:28px 32px 20px;border-bottom:1px solid var(--line)}
+  header h1{margin:0;font-size:26px;letter-spacing:-.3px}
+  header h1 span{color:var(--acc)}
+  header p{margin:6px 0 0;color:var(--mute);max-width:900px}
+  .stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:150px}
+  .stat b{display:block;font-size:22px}
+  .stat small{color:var(--mute)}
+  nav{display:flex;gap:4px;padding:0 32px;border-bottom:1px solid var(--line)}
+  nav button{background:none;border:0;color:var(--mute);padding:12px 14px;font:inherit;cursor:pointer;border-bottom:2px solid transparent}
+  nav button.on{color:var(--ink);border-color:var(--acc)}
+  main{display:grid;grid-template-columns:290px 1fr;gap:0;min-height:70vh}
+  #list{border-right:1px solid var(--line);padding:16px}
+  .t{padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;cursor:pointer;background:var(--panel)}
+  .t.on{border-color:var(--acc)}
+  .t b{display:block}
+  .t small{color:var(--mute)}
+  #detail{padding:22px 30px;min-width:0}
+  .agents{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:14px 0 20px}
+  .ag{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+  .ag b{font-family:ui-monospace,Menlo,monospace}
+  .ag p{margin:4px 0 10px;color:var(--mute);font-size:13px;min-height:38px}
+  .ag button{width:100%;background:var(--acc);color:#111;border:0;border-radius:7px;padding:8px;font-weight:600;cursor:pointer}
+  .ag button:disabled{opacity:.45;cursor:wait}
+  .result{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:22px}
+  .reward{font-size:40px;font-weight:700}
+  .pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600}
+  .pass{background:#173d2a;color:var(--ok)} .fail{background:#41201e;color:var(--bad)} .run{background:#3b3214;color:var(--mid)}
+  pre{background:#0b0d11;border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;font-size:12.5px;max-height:420px;white-space:pre-wrap}
+  .md{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 22px}
+  .md table{border-collapse:collapse;font-size:13px;margin:10px 0;display:block;overflow:auto}
+  .md th,.md td{border:1px solid var(--line);padding:5px 9px}
+  .md code{background:#0b0d11;padding:1px 5px;border-radius:4px}
+  details{margin:10px 0} summary{cursor:pointer;color:var(--mute)}
+  h2{margin:0 0 4px;font-size:21px} h3{margin:22px 0 6px}
+  .sub{color:var(--mute);margin:0}
+  footer{padding:18px 32px;color:var(--mute);border-top:1px solid var(--line);font-size:13px}
+  @media(max-width:800px){main{grid-template-columns:1fr}#list{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header>
+  <h1><span>Crucible</span> · self-validating coding-task foundry for Harbor 0.25</h1>
+  <p>Innodata AI Hackathon 2026 · Track 1: Coding Task Factory · Team Interstellar. Crucible turns one pinned commit of
+  <a href="https://github.com/pallets/click" target="_blank">pallets/click</a> into feature-development tasks with measured
+  fail→pass / pass→pass tests. <b>This page runs each task's real verifier (<code>tests/grade.py</code>) live</b> against
+  honest and adversarial agents, so you can check the reward behaviour yourself.</p>
+  <div class="stats" id="stats"></div>
+</header>
+<nav>
+  <button class="on" data-v="tasks">Live verifier</button>
+  <button data-v="report">Validation report</button>
+  <button data-v="about">How it works</button>
+</nav>
+<main id="view-tasks">
+  <div id="list"></div>
+  <div id="detail"><p class="sub">Loading…</p></div>
+</main>
+<section id="view-report" hidden style="padding:22px 32px"><div class="md" id="report"></div></section>
+<section id="view-about" hidden style="padding:22px 32px"><div class="md" id="about"></div></section>
+<footer>Source: <a href="https://github.com/jahnavikulkarnii/crucible-task-foundry" target="_blank">github.com/jahnavikulkarnii/crucible-task-foundry</a>
+ · Runs are queued and executed one at a time on a shared CPU (about 10–30 s each: the full 2,400-test click suite runs every time).</footer>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let TASKS = [], AGENTS = {}, CUR = null;
+
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+  ['tasks','report','about'].forEach(v => $('#view-' + v).hidden = v !== b.dataset.v);
+});
+
+async function j(url, opt){ const r = await fetch(url, opt); if(!r.ok) throw new Error((await r.json()).detail || r.status); return r.json(); }
+
+async function init(){
+  const [m, ag, rep] = await Promise.all([j('api/tasks'), j('api/agents'), j('api/report')]);
+  TASKS = m.tasks; AGENTS = ag;
+  const k = rep.metrics;
+  $('#stats').innerHTML = [
+    [k.tasks_accepted, 'tasks generated'], [k.total_fail_to_pass, 'hidden fail→pass tests'],
+    [k.mean_mutation_score.toFixed(3), 'mean mutation score'], [k.harbor_cells_ok + '/' + k.harbor_cells, 'Harbor matrix cells correct'],
+    [m.base_ref + ' @ ' + m.base_commit.slice(0,8), m.repo + ' base']
+  ].map(([b,s]) => `<div class="stat"><b>${esc(b)}</b><small>${s}</small></div>`).join('');
+  $('#report').innerHTML = marked.parse(rep.report);
+  $('#about').innerHTML = marked.parse(ABOUT);
+  $('#list').innerHTML = TASKS.map(t => `<div class="t" data-id="${t.id}"><b>${esc(t.title)}</b>
+    <small>${esc(t.axis)} · ${t.difficulty} · f2p ${t.fail_to_pass} · mutation ${t.mutation_score}</small></div>`).join('');
+  document.querySelectorAll('.t').forEach(e => e.onclick = () => show(e.dataset.id));
+  show(TASKS[0].id);
+}
+
+async function show(id){
+  CUR = id;
+  document.querySelectorAll('.t').forEach(e => e.classList.toggle('on', e.dataset.id === id));
+  const t = TASKS.find(x => x.id === id);
+  const d = await j('api/tasks/' + id);
+  const cards = Object.entries(AGENTS).filter(([a]) => a !== 'partial' || t.partial_available).map(([a, v]) =>
+    `<div class="ag"><b>${a}</b><p>${esc(v.desc)}</p>
+     <button data-a="${a}">Run · expect ${v.expected === null ? 'partial share' : v.expected.toFixed(1)}</button></div>`).join('');
+  $('#detail').innerHTML = `
+    <h2>${esc(t.title)}</h2>
+    <p class="sub"><code>${t.id}</code> · axis: ${esc(t.axis)} · ${t.fail_to_pass} fail→pass · ${t.pass_to_pass} pass→pass</p>
+    <h3>Run the verifier with an agent</h3>
+    <div class="agents">${cards}</div>
+    <div id="result"></div>
+    <h3>instruction.md <span class="sub">(the only thing the agent sees)</span></h3>
+    <div class="md">${marked.parse(d.instruction)}</div>
+    <details><summary>Hidden fail→pass tests (${d.fail_to_pass.length})</summary><pre>${esc(d.fail_to_pass.join('\n'))}</pre></details>
+    <details><summary>Reference solution patch (oracle)</summary><pre>${esc(d.patch)}</pre></details>
+    <details><summary>task.toml</summary><pre>${esc(d.toml)}</pre></details>`;
+  document.querySelectorAll('.ag button').forEach(b => b.onclick = () => run(id, b.dataset.a));
+}
+
+async function run(id, agent){
+  const btns = document.querySelectorAll('.ag button'); btns.forEach(b => b.disabled = true);
+  const box = $('#result');
+  box.innerHTML = `<div class="result"><span class="pill run">queued</span> ${agent} on ${id}…</div>`;
+  try{
+    const {id: jid} = await j(`api/run/${id}/${agent}`, {method:'POST'});
+    while(true){
+      await new Promise(r => setTimeout(r, 2000));
+      const s = await j('api/jobs/' + jid);
+      if(CUR !== id) return;
+      if(s.status === 'queued' || s.status === 'running'){
+        box.innerHTML = `<div class="result"><span class="pill run">${s.status}</span> ${agent} on ${id}
+          ${s.status === 'queued' ? '(waiting for earlier runs)' : '(running the full click test suite)'}…<pre>${esc(s.log.join('\n'))}</pre></div>`;
+        continue;
+      }
+      render(s, id); break;
+    }
+  }catch(e){ box.innerHTML = `<div class="result"><span class="pill fail">error</span> ${esc(e.message)}</div>`; }
+  btns.forEach(b => b.disabled = false);
+}
+
+function render(s, id){
+  const t = TASKS.find(x => x.id === id);
+  const g = s.grading || {};
+  let exp = AGENTS[s.agent].expected, expTxt;
+  if(exp === null && g.fail_to_pass){ expTxt = 'measured share'; }
+  else expTxt = exp === null ? '—' : exp.toFixed(1);
+  const ok = s.reward !== null && (exp === null ? (s.reward > 0 && s.reward < 1) : Math.abs(s.reward - exp) < 1e-9);
+  const f = g.fail_to_pass, p = g.pass_to_pass;
+  $('#result').innerHTML = `<div class="result">
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <div class="reward">${s.reward === null ? 'null' : s.reward}</div>
+      <div><span class="pill ${ok ? 'pass' : 'fail'}">${ok ? 'matches expected' : 'unexpected'}</span>
+      <div class="sub">agent <b>${s.agent}</b> · expected ${expTxt} · ${s.seconds}s</div></div>
+    </div>
+    ${f ? `<p>Feature tests passed: <b>${f.passed}/${f.total}</b> · regression tests failed: <b>${p.n_failed}/${p.total}</b></p>` : ''}
+    <details ${s.status === 'error' ? 'open' : ''}><summary>Run log</summary><pre>${esc(s.log.join('\n'))}</pre></details>
+    ${g.pass_to_pass && g.pass_to_pass.failed.length ? `<details><summary>Failed regression tests</summary><pre>${esc(g.pass_to_pass.failed.join('\n'))}</pre></details>` : ''}
+  </div>`;
+}
+
+const ABOUT = `
+### Pipeline
+1. **Repo intelligence**: pin commit, AST API map, green baseline (2,434 click tests).
+2. **Ideation**: grounded feature candidates from the model.
+3. **Novelty proof**: identifiers absent at base *and* upstream main; a behaviour probe must fail at base.
+4. **Diversity selection**: greedy max-min over behaviour / identifier / module overlap.
+5. **Spec-first generation**: spec → solution (exact SEARCH/REPLACE edits) → hidden tests written from the spec only.
+6. **Empirical classification**: fail_to_pass / pass_to_pass *measured* in a sandbox, flake reruns, repair loop.
+7. **Mutation testing**: spec-aware AST mutants on patched lines; weak tests are hardened automatically.
+8. **Quality gates**: leakage, API coverage, hermeticity, f2p ≥ 8, mutation ≥ 0.80.
+9. **Harbor packaging** and **10. Harbor matrix**: nop 0.0 · oracle 1.0 · tamper 0.0 · regress 0.0 · partial = share.
+
+### Reward rule (implemented in each task's \`tests/grade.py\`)
+- any pass→pass (regression) test not passing → **0.0**
+- every fail→pass (feature) test passing → **1.0**
+- otherwise → share of feature tests passing
+- environment crash → no reward file (**null**)
+
+### Anti-reward-hacking
+Before grading, every path outside \`src/click\` is reset to the base commit (planted \`conftest.py\`, \`pytest.ini\` and committed files are removed),
+the original test suite is restored from a pristine snapshot, third-party pytest plugin autoloading is disabled, and the hidden feature tests are copied in only at grading time.
+The **tamper** agent above tries all of these tricks; the verifier still returns 0.0.
+
+### What this demo runs
+Each click resets a checkout of pallets/click to \`cf19179e8e\`, applies the chosen agent's changes exactly as Crucible's \`SaboteurAgent\` does in Harbor, and then runs that task's own \`tests/grade.py\`, the file Harbor's verifier executes. It runs as a plain process here rather than in a fresh Harbor Docker container. The committed Harbor run logs are in \`validation/harbor/\`.
+
+Full source, the Docker-based Harbor matrix and the technical write-up are on [GitHub](https://github.com/jahnavikulkarnii/crucible-task-foundry).
+`;
+init().catch(e => $('#detail').innerHTML = '<p>Failed to load: ' + esc(e.message) + '</p>');
+</script>
+</body>
+</html>
