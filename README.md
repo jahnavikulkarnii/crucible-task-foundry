@@ -31,7 +31,7 @@ Each feature was checked to be absent at the base commit **and** on upstream `ma
 Requirements: Docker running, Python ≥ 3.11, Git, internet access for the Docker build.
 
 ```bash
-git clone <this repo> crucible && cd crucible
+git clone https://github.com/jahnavikulkarnii/crucible-task-foundry crucible && cd crucible
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -e . "harbor==0.25.*"
 
